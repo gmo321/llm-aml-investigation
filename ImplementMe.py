@@ -45,7 +45,7 @@ def compute_grpo_loss(*, rl_loss, kl_loss, grpo_kl_weight=1, **kwargs):
     grpo_kl_weight  -- weight for the KL loss
     **kwargs        -- unused
     """
-    raise NotImplementedError()
+    return -rl_loss + grpo_kl_weight * kl_loss
 
 def output_ids_to_masks(*, output_ids, prompt_input_ids, pad_token_id, eos_token_id, **kwargs):
     """Returns a Namespace with 'attention_mask', 'completion_mask', and
@@ -97,7 +97,27 @@ def output_ids_to_masks(*, output_ids, prompt_input_ids, pad_token_id, eos_token
     eos_token_id        -- token ID used for the EOS token
     **kwargs            -- unused
     """
-    raise NotImplementedError()
+    completions_per_prompt = output_ids.shape[0] // prompt_input_ids.shape[0]
+    prompt_starts = (prompt_input_ids != pad_token_id).to(torch.int64).argmax(dim=1)
+    prompt_lengths = prompt_input_ids.shape[1] - prompt_starts
+    prompt_lengths = prompt_lengths.repeat_interleave(completions_per_prompt)
+
+    output_starts = (output_ids != pad_token_id).to(torch.int64).argmax(dim=1)
+    completion_starts = output_starts + prompt_lengths
+    positions = torch.arange(output_ids.shape[1], device=output_ids.device).unsqueeze(0)
+
+    prompt_mask = (positions >= output_starts.unsqueeze(1)) & (
+        positions < completion_starts.unsqueeze(1))
+    completion_region = positions >= completion_starts.unsqueeze(1)
+    completion_eos = completion_region & (output_ids == eos_token_id)
+    first_eos = torch.where(completion_eos, positions, output_ids.shape[1]).amin(dim=1)
+    completion_mask = completion_region & (positions <= first_eos.unsqueeze(1))
+
+    return argparse.Namespace(
+        attention_mask=(prompt_mask | completion_mask).to(torch.int32),
+        completion_mask=completion_mask.to(torch.int32),
+        prompt_mask=prompt_mask.to(torch.int32),
+    )
 
 
 ######################################################################################
