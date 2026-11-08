@@ -167,7 +167,13 @@ def get_per_token_logprobs(*, logits, token_ids, **kwargs):
     token_ids   -- BSxT tensor of token IDs
     **kwargs    -- unused
     """
-    raise NotImplementedError()
+    # Log-probs over the vocab at positions 0..T-2, the last position has no next token to predict
+    logprobs = torch.nn.functional.log_softmax(logits[:, :-1, :], dim=-1) # BS x (T-1) x V
+    # Targets are tokens 1..T-1, since nothing predicts token 0
+    index = token_ids[:, 1:].unsqueeze(-1) # BS x (T-1) x 1
+    picked = logprobs.gather(dim=-1, index=index) # BS x (T-1) x 1
+    return picked.squeeze(-1) # BS x (T-1)
+  
 
 def grpo_rl_objective(*, logprobs_model, logprobs_pi_old, advantages, grpo_clip=0.2, **kwargs):
     """Returns a BSxL tensor where the ij element is the GRPO policy objective.
@@ -235,7 +241,15 @@ def rewards_to_advantages(*, rewards, grpo_completions, **kwargs):
     rewards             --(BS C)-length tensor of rewards
     grpo_completions    -- C, the number of completions per prompt. At least two.
     """
-    raise NotImplementedError()
+    # Reshape (BS C) -> BS x C, so each row is one prompt's group
+    grouped = rewards.reshape(-1, grpo_completions)
+    
+    mean = grouped.mean(dim=1, keepdim=True)
+    std = grouped.std(dim=1, keepdim=True, correction=1)  # Bessel correction
+    
+    # Normalize
+    advantages = (grouped - mean) / (std + 1e-4) # BS x C
+    return advantages.reshape(-1)  # Flatten back to (BS C)
 
 def move_test_data_to_device(value, device):
     """Moves tensors in test inputs/outputs to [device], preserving their dtypes."""
