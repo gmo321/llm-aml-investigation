@@ -190,6 +190,14 @@ def grpo_rl_objective(*, logprobs_model, logprobs_pi_old, advantages, grpo_clip=
     grpo_clip       -- clipping parameter for GRPO
     **kwargs        -- unused
     """
+    # min( ratio × A, clip(ratio, 1−ε, 1+ε) × A ) − β × KL
+    # 1. ratio = π_θ / π_old = exp(logprobs_model − logprobs_pi_old)
+    # 2. calculate ratio × A, clip(ratio, 1−ε, 1+ε) × A（ε = grpo_clip = 0.2）
+    # 3. min()
+    ratio = torch.exp(logprobs_model - logprobs_pi_old)
+    unclipped = ratio * advantages
+    clipped = torch.clamp(ratio, 1 - grpo_clip, 1 + grpo_clip) * advantages
+    return torch.minimum(unclipped, clipped)
     raise NotImplementedError()
 
 def grpo_kl_loss(*, logprobs_model, logprobs_pi_ref, **kwargs):
@@ -208,6 +216,10 @@ def grpo_kl_loss(*, logprobs_model, logprobs_pi_ref, **kwargs):
     logprobs_pi_ref -- BSxT tensor of log-probabilities from the model pi_ref
     **kwargs        -- unused
     """
+    # π_ref/π_θ − log(π_ref/π_θ) − 1
+    d = logprobs_pi_ref - logprobs_model
+    # exp in float64 for accuracy: float32 exp can be off by 1 ULP on Apple Silicon, and cancellation in exp(d) - d - 1 amplifies it near d = 0
+    return torch.exp(d.double()).to(d.dtype) - d - 1 
     raise NotImplementedError()
  
 def rewards_to_advantages(*, rewards, grpo_completions, **kwargs):
