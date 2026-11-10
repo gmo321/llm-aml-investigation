@@ -4,23 +4,36 @@
 
 **[2pts]** What is the dependent variable (ie. what you would like to influence by changing an independent variable)? If it is not validation reward, why is it important?
 
-YOUR ANSWER
+The dependent variable was each run's peak validation reward (reward/reward_mean_val) over eight training epochs.
 
 **[2pts]** What is the independent variable (ie. one you can manipulate), and  what settings of it will you consider? Why would different settings of the independent variable plausibly be related to the dependent variable?
 
-YOUR ANSWER
+The independent variable is the learning rate (--lr). We tested six values: 3e-6, 1e-5, 3e-5, 1e-4, 3e-4, and 1e-3. The learning rate controls the size of model updates. Smaller values may lead to slow improvement within eight epochs, while larger values may make training unstable.
 
 **[1pt]** Are there any nuisance variables (ie. ones that could introduce noise to results)? If so, are you going to control for them? Why or why not?
 
-YOUR ANSWER
+Yes, there are. We held the training budget at 8 epochs, the prompt and completion batch sizes at 8 and 4, the number of completions per prompt at 4, the generation limit at 32 tokens, and the KL weight at 0.04. Keeping these settings fixed isolates the comparison from changes in training budget, sampling, and regularization. The random seed and code version can also affect the results.
 
 **[1pt]** Documentation—how can you identify **(a)** runs associated to the experiment later, **(b)** each of their precise configurations (a set of variables such that results are deterministic given them—ie. hyperparameters, code, random seed(s), etc.), and **(c)** the results that each achieved?
 
-YOUR ANSWER
+(a) The six runs are tagged Exp1-LR in the Comet project. The run name suffixes in the results table identify the individual runs.
+
+(b) Each run's Hyperparameters tab records its settings. The runs used 8 epochs, prompt batch size 8, completion batch size 4, 4 completions per prompt, a 32-token generation limit, and a KL weight of 0.04.
+
+(c) The results table reports each run's maximum reward/reward_mean_val.
 
 **[2pts]** Summarize the results, and draw conclusions relating the independent and dependent variables. Optionally, note down any next steps or useful things you observed.
 
-YOUR ANSWER
+| Learning rate | Run suffix | Peak validation reward |
+|---|---|---:|
+| `3e-6` | `02edc70b` | -0.366796 |
+| `1e-5` | `c4d33706` | -0.016540 |
+| `3e-5` | `6a6e7748` | -0.082463 |
+| `1e-4` | `7adb2435` | **0.116548** |
+| `3e-4` | `fe3c2d13` | 0.074706 |
+| `1e-3` | `92d0fb32` | -0.007396 |
+
+1e-4 achieved the highest peak validation reward. Both larger learning rates scored lower, so increasing the learning rate beyond 1e-4 did not improve the peak reward among the settings tested within eight epochs.
 
 ## Experiment II
 
