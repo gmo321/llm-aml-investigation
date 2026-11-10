@@ -12,15 +12,15 @@ The independent variable is the learning rate (--lr). We tested six values: 3e-6
 
 **[1pt]** Are there any nuisance variables (ie. ones that could introduce noise to results)? If so, are you going to control for them? Why or why not?
 
-Yes, there are. We held the training budget at 8 epochs, the prompt and completion batch sizes at 8 and 4, the number of completions per prompt at 4, the generation limit at 32 tokens, and the KL weight at 0.04. Keeping these settings fixed isolates the comparison from changes in training budget, sampling, and regularization. The random seed and code version can also affect the results.
+We held the training budget at 8 epochs, the prompt and completion batch sizes at 8 and 4, the number of completions per prompt at 4, the generation limit at 32 tokens, and the KL weight at 0.04. We used `seed=0` for all six runs. These controls reduce variation from training budget, sampling, and regularization. We used one seed, so the ranking may vary across seeds.
 
 **[1pt]** Documentation—how can you identify **(a)** runs associated to the experiment later, **(b)** each of their precise configurations (a set of variables such that results are deterministic given them—ie. hyperparameters, code, random seed(s), etc.), and **(c)** the results that each achieved?
 
-(a) The six runs are tagged Exp1-LR in the Comet project. The run name suffixes in the results table identify the individual runs.
+(a) Filter the [Comet Experiments page](https://www.comet.com/wow-cmpt983/wow-assignment2/view/new/experiments) by `Exp1-LR`. Match the run name suffixes below to the corresponding rows in `wow_comet_run_data.csv`.
 
-(b) Each run's Hyperparameters tab records its settings. The runs used 8 epochs, prompt batch size 8, completion batch size 4, 4 completions per prompt, a 32-token generation limit, and a KL weight of 0.04.
+(b) The shared settings and seed are listed above. Each run's Hyperparameters and Code tabs are the references for its full configuration and training code. The exported CSV contains no Git commit for these six runs.
 
-(c) The results table reports each run's maximum reward/reward_mean_val.
+(c) The results table reports the `reward/reward_mean_val (Max)` column from `wow_comet_run_data.csv`.
 
 **[2pts]** Summarize the results, and draw conclusions relating the independent and dependent variables. Optionally, note down any next steps or useful things you observed.
 
