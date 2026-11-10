@@ -58,9 +58,9 @@ We identify several factors that could affect the results.
 
 **[1pt]** Documentation—how can you identify **(a)** runs associated to the experiment later, **(b)** each of their precise configurations (a set of variables such that results are deterministic given them—ie. hyperparameters, code, random seed(s), etc.), and **(c)** the results that each achieved?
 
-All runs are saved in the Comet project wow-cmpt983/wow-assignment2. The main experiment runs use the tag Exp2-KL. The full 32-epoch follow-up runs use the tag Best. Because Comet's free plan does not allow project sharing, we also export the results to comet_runs.csv inside CometEvidence.zip. 
-Comet records the hyperparameters for each run. The code was uploaded to Github.
-The results table reports the reward/reward_mean_val (Max) column from wow_comet_run_data.csv. We use the highest value from each run. Main experiment results:
+(a) All runs are saved in the Comet project wow-cmpt983/wow-assignment2. The main experiment runs use the tag Exp2-KL. Because Comet's free plan does not allow project sharing, we also export the results to comet_runs.csv inside CometEvidence.zip. 
+(b) Comet records the hyperparameters for each run. The code was uploaded to Github.
+(c) The results table reports the reward/reward_mean_val (Max) column from wow_comet_run_data.csv. We use the highest value from each run. Main experiment results:
 | KL weight | lr | Run suffix | Peak validation reward |
 |---|---|---|---|
 | 0 | 1e-4 | c35f86be | 0.319468 |
