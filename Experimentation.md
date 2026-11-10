@@ -33,7 +33,7 @@ We held the training budget at 8 epochs, the prompt and completion batch sizes a
 | `3e-4` | `fe3c2d13` | 0.074706 |
 | `1e-3` | `92d0fb32` | -0.007396 |
 
-1e-4 achieved the highest peak validation reward. Both larger learning rates scored lower, so increasing the learning rate beyond 1e-4 did not improve the peak reward among the settings tested within eight epochs.
+1e-4 achieved the highest peak validation reward. Both larger learning rates scored lower, so increasing the learning rate beyond 1e-4 did not improve the peak reward among the settings tested within eight epochs. Based on this result, we fixed the learning rate at 1e-4 in Experiment II and in our best model.
 
 ## Experiment II
 
