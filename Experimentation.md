@@ -39,23 +39,43 @@ We held the training budget at 8 epochs, the prompt and completion batch sizes a
 
 **[2pts]** What is the dependent variable (ie. what you would like to influence by changing an independent variable)? If it is not validation reward, why is it important?
 
-YOUR ANSWER
+The main dependent variable is the validation reward. We use the highest reward/reward_mean_val across all evaluated epochs in each run. This is also the metric used to grade Part III.
+We also look at the KL loss (kl_loss/kl_loss). It helps us understand how much the trained model changes from the original model and why different KL weights may lead to different rewards.
 
 **[2pts]** What is the independent variable (ie. one you can manipulate), and  what settings of it will you consider? Why would different settings of the independent variable plausibly be related to the dependent variable?
 
-YOUR ANSWER
+The independent variable is grpo_kl_weight. 
+We test four values: 0, 0.01, 0.04, and 0.16.
+It controls the strength of the KL penalty in the GRPO loss: Loss = -RL objective + KL weight × KL loss. It keeps the trained model close to the original model. If the KL weight is too high, the model may not change enough to learn better rewrites. If the KL weight is too low, the model may focus too much on the reward. This could lead to unnatural text or unstable training.
 
 **[1pt]** Are there any nuisance variables (ie. ones that could introduce noise to results)? If so, are you going to control for them? Why or why not?
 
-YOUR ANSWER
+We identify several factors that could affect the results.
+- Learning rate: We first keep it at 1e-4, which was the best value in Experiment I. We also test the two extreme KL weights (0 and 0.16) with learning rates of 3e-5 and 3e-4. This helps us check whether our results depend on the learning rate.
+- Random seed: We fix the seed at 0 for all runs. Repeating the same settings gave the same result: KL 0.04 with learning rate 1e-4 gave 0.116548 in both Experiment I and Experiment II. Due to limited computing resources, we do not test other seeds.
+- Training length: To save computing time, we use 8 epochs for the main experiments, instead of the full 32 epochs epochs. Later, we run the two best KL settings for the full 32 epochs.
+- Other settings: We keep the other settings unchanged: SmolLM2-135M-Instruct, bs=8, grpo_completions=4, grpo_max_new_tokens=32, grpo_clip=0.05, and grpo_grad_steps=2. We use --num_workers 2 instead of the default 4 because 4 workers caused Colab's 2-CPU runtime to freeze. This change only affects data loading, not model training. 
 
 **[1pt]** Documentation—how can you identify **(a)** runs associated to the experiment later, **(b)** each of their precise configurations (a set of variables such that results are deterministic given them—ie. hyperparameters, code, random seed(s), etc.), and **(c)** the results that each achieved?
 
-YOUR ANSWER
+All runs are saved in the Comet project wow-cmpt983/wow-assignment2. The main experiment runs use the tag Exp2-KL. The full 32-epoch follow-up runs use the tag Best. Because Comet's free plan does not allow project sharing, we also export the results to comet_runs.csv inside CometEvidence.zip. 
+Comet records the hyperparameters for each run. The code was uploaded to Github.
+The results table reports the reward/reward_mean_val (Max) column from wow_comet_run_data.csv. We use the highest value from each run. Main experiment results:
+| KL weight | lr | Run suffix | Peak validation reward |
+|---|---|---|---|
+| 0 | 1e-4 | c35f86be | 0.319468 |
+| 0.01 | 1e-4 | 60d61fb2 | 0.249930 |
+| 0.04 | 1e-4 | 5e6e9792 | 0.116548 |
+| 0.16 | 1e-4 | 45595136 | -0.169492 |
+| 0 | 3e-5 | 8025393e | 0.066743 |
+| 0.16 | 3e-5 | f9bff91b | -0.284682 |
+| 0 | 3e-4 | b899d848 | 0.034140 |
+| 0.16 | 3e-4 | 16fd9a97 | -0.040149 |
 
 **[2pts]** Summarize the results, and draw conclusions relating the independent and dependent variables. Optionally, note down any next steps or useful things you observed.
 
-YOUR ANSWER
+Lower KL weight gave higher validation reward. At lr 1e-4, the best validation reward dropped steadily as the KL weight increased: 0.319 (KL 0), 0.250 (0.01), 0.117 (0.04) and −0.169 (0.16). This was different from that a middle value maybe best. The KL loss confirmed the leash effect: a smaller weight let the model move further from the reference model (0.140 at KL 0 vs. 0.060 at KL 0.16), and in this task that helped. The generated samples at KL 0 were still fluent and on-topic, so we saw no obvious reward hacking.
+The result did not depend on the learning rate we fixed: KL 0 beat KL 0.16 at lr 3e-5, 1e-4 and 3e-4. Based on this, we used KL weight 0 for our best model. Since we used one seed and only 58 validation examples (about ±0.13 noise), a useful next step would be repeating the runs with several seeds.
 
 # Best Model
 
