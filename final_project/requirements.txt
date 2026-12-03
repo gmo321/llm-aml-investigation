@@ -1,0 +1,11 @@
+pandas
+openai
+# Qwen-7B and FinGPT (Hugging Face); Qwen-7B is a first-generation model and needs transformers 4.37
+torch
+transformers==4.37.2
+peft==0.10.0
+accelerate
+tiktoken
+transformers_stream_generator
+einops
+# on an NVIDIA GPU (4-bit) also: bitsandbytes

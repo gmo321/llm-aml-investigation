@@ -1,0 +1,18 @@
+# secrets: never commit API keys
+.env
+*.key
+# IBM raw data (large; not part of this repo)
+HI-*.csv
+HI-*.txt
+LI-*
+*.csv.zip
+# run databases (raw model outputs); share separately if needed
+*.db
+results/*.db
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+.DS_Store
