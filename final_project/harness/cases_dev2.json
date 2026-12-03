@@ -250,7 +250,10 @@
         "Canadian Dollar": 4,
         "Australian Dollar": 1,
         "Shekel": 1
-      }
+      },
+      "distinct_counterparties": 15,
+      "counterparties_seen_once": 13,
+      "tx_per_counterparty": 1.13
     },
     "redflag_facts": {
       "RF1": {
@@ -296,6 +299,24 @@
       "RF7": {
         "present": false,
         "evidence": []
+      },
+      "RF8": {
+        "present": true,
+        "evidence": [
+          "T0001",
+          "T0002",
+          "T0003",
+          "T0004",
+          "T0005",
+          "T0009",
+          "T0010",
+          "T0011",
+          "T0012",
+          "T0013",
+          "T0014",
+          "T0015",
+          "T0016"
+        ]
       }
     },
     "truth": {
@@ -1084,7 +1105,10 @@
       },
       "currencies": {
         "US Dollar": 60
-      }
+      },
+      "distinct_counterparties": 5,
+      "counterparties_seen_once": 0,
+      "tx_per_counterparty": 12.0
     },
     "redflag_facts": {
       "RF1": {
@@ -1163,6 +1187,10 @@
         "evidence": []
       },
       "RF7": {
+        "present": false,
+        "evidence": []
+      },
+      "RF8": {
         "present": false,
         "evidence": []
       }
@@ -2065,7 +2093,10 @@
         "Shekel": 1,
         "Ruble": 1,
         "Australian Dollar": 1
-      }
+      },
+      "distinct_counterparties": 20,
+      "counterparties_seen_once": 16,
+      "tx_per_counterparty": 3.5
     },
     "redflag_facts": {
       "RF1": {
@@ -2142,6 +2173,27 @@
       "RF7": {
         "present": false,
         "evidence": []
+      },
+      "RF8": {
+        "present": true,
+        "evidence": [
+          "T0048",
+          "T0050",
+          "T0052",
+          "T0054",
+          "T0055",
+          "T0060",
+          "T0061",
+          "T0062",
+          "T0063",
+          "T0064",
+          "T0065",
+          "T0066",
+          "T0067",
+          "T0068",
+          "T0069",
+          "T0070"
+        ]
       }
     },
     "truth": {
@@ -2560,7 +2612,10 @@
       },
       "currencies": {
         "US Dollar": 29
-      }
+      },
+      "distinct_counterparties": 7,
+      "counterparties_seen_once": 3,
+      "tx_per_counterparty": 4.14
     },
     "redflag_facts": {
       "RF1": {
@@ -2619,6 +2674,10 @@
         "evidence": []
       },
       "RF7": {
+        "present": false,
+        "evidence": []
+      },
+      "RF8": {
         "present": false,
         "evidence": []
       }
@@ -2722,7 +2781,10 @@
       },
       "currencies": {
         "US Dollar": 4
-      }
+      },
+      "distinct_counterparties": 3,
+      "counterparties_seen_once": 2,
+      "tx_per_counterparty": 1.33
     },
     "redflag_facts": {
       "RF1": {
@@ -2759,6 +2821,10 @@
           "T0001",
           "T0002"
         ]
+      },
+      "RF8": {
+        "present": false,
+        "evidence": []
       }
     },
     "truth": {
@@ -2883,7 +2949,10 @@
         "UK Pound": 3,
         "Euro": 2,
         "Rupee": 1
-      }
+      },
+      "distinct_counterparties": 5,
+      "counterparties_seen_once": 4,
+      "tx_per_counterparty": 1.2
     },
     "redflag_facts": {
       "RF1": {
@@ -2918,6 +2987,15 @@
       "RF7": {
         "present": false,
         "evidence": []
+      },
+      "RF8": {
+        "present": true,
+        "evidence": [
+          "T0002",
+          "T0003",
+          "T0004",
+          "T0005"
+        ]
       }
     },
     "truth": {
@@ -3093,7 +3171,10 @@
       },
       "currencies": {
         "Euro": 10
-      }
+      },
+      "distinct_counterparties": 3,
+      "counterparties_seen_once": 1,
+      "tx_per_counterparty": 3.33
     },
     "redflag_facts": {
       "RF1": {
@@ -3136,6 +3217,10 @@
         "evidence": []
       },
       "RF7": {
+        "present": false,
+        "evidence": []
+      },
+      "RF8": {
         "present": false,
         "evidence": []
       }
@@ -4161,7 +4246,10 @@
       },
       "currencies": {
         "Australian Dollar": 81
-      }
+      },
+      "distinct_counterparties": 5,
+      "counterparties_seen_once": 0,
+      "tx_per_counterparty": 16.2
     },
     "redflag_facts": {
       "RF1": {
@@ -4257,6 +4345,10 @@
         "evidence": []
       },
       "RF7": {
+        "present": false,
+        "evidence": []
+      },
+      "RF8": {
         "present": false,
         "evidence": []
       }
@@ -4910,7 +5002,10 @@
       },
       "currencies": {
         "Rupee": 50
-      }
+      },
+      "distinct_counterparties": 4,
+      "counterparties_seen_once": 1,
+      "tx_per_counterparty": 12.5
     },
     "redflag_facts": {
       "RF1": {
@@ -4975,6 +5070,10 @@
         "evidence": []
       },
       "RF7": {
+        "present": false,
+        "evidence": []
+      },
+      "RF8": {
         "present": false,
         "evidence": []
       }
@@ -5943,7 +6042,10 @@
       },
       "currencies": {
         "Euro": 76
-      }
+      },
+      "distinct_counterparties": 7,
+      "counterparties_seen_once": 0,
+      "tx_per_counterparty": 10.86
     },
     "redflag_facts": {
       "RF1": {
@@ -6055,6 +6157,10 @@
         "evidence": []
       },
       "RF7": {
+        "present": false,
+        "evidence": []
+      },
+      "RF8": {
         "present": false,
         "evidence": []
       }
@@ -6312,7 +6418,10 @@
       },
       "currencies": {
         "Swiss Franc": 17
-      }
+      },
+      "distinct_counterparties": 4,
+      "counterparties_seen_once": 3,
+      "tx_per_counterparty": 4.25
     },
     "redflag_facts": {
       "RF1": {
@@ -6360,6 +6469,14 @@
       "RF7": {
         "present": false,
         "evidence": []
+      },
+      "RF8": {
+        "present": true,
+        "evidence": [
+          "T0007",
+          "T0008",
+          "T0009"
+        ]
       }
     },
     "truth": {
@@ -6532,7 +6649,10 @@
       },
       "currencies": {
         "US Dollar": 10
-      }
+      },
+      "distinct_counterparties": 9,
+      "counterparties_seen_once": 8,
+      "tx_per_counterparty": 1.11
     },
     "redflag_facts": {
       "RF1": {
@@ -6573,6 +6693,19 @@
       "RF7": {
         "present": false,
         "evidence": []
+      },
+      "RF8": {
+        "present": true,
+        "evidence": [
+          "T0002",
+          "T0003",
+          "T0004",
+          "T0005",
+          "T0006",
+          "T0008",
+          "T0009",
+          "T0010"
+        ]
       }
     },
     "truth": {
@@ -7114,7 +7247,10 @@
       },
       "currencies": {
         "Rupee": 40
-      }
+      },
+      "distinct_counterparties": 4,
+      "counterparties_seen_once": 0,
+      "tx_per_counterparty": 10.0
     },
     "redflag_facts": {
       "RF1": {
@@ -7183,6 +7319,10 @@
         "evidence": []
       },
       "RF7": {
+        "present": false,
+        "evidence": []
+      },
+      "RF8": {
         "present": false,
         "evidence": []
       }
@@ -8175,7 +8315,10 @@
       },
       "currencies": {
         "Yen": 78
-      }
+      },
+      "distinct_counterparties": 5,
+      "counterparties_seen_once": 0,
+      "tx_per_counterparty": 15.6
     },
     "redflag_facts": {
       "RF1": {
@@ -8254,6 +8397,10 @@
         "evidence": []
       },
       "RF7": {
+        "present": false,
+        "evidence": []
+      },
+      "RF8": {
         "present": false,
         "evidence": []
       }
@@ -8417,7 +8564,10 @@
         "US Dollar": 1,
         "Rupee": 1,
         "Yen": 1
-      }
+      },
+      "distinct_counterparties": 8,
+      "counterparties_seen_once": 7,
+      "tx_per_counterparty": 1.12
     },
     "redflag_facts": {
       "RF1": {
@@ -8455,6 +8605,18 @@
       "RF7": {
         "present": false,
         "evidence": []
+      },
+      "RF8": {
+        "present": true,
+        "evidence": [
+          "T0001",
+          "T0002",
+          "T0003",
+          "T0004",
+          "T0005",
+          "T0006",
+          "T0009"
+        ]
       }
     },
     "truth": {
@@ -8768,7 +8930,10 @@
       },
       "currencies": {
         "Saudi Riyal": 21
-      }
+      },
+      "distinct_counterparties": 3,
+      "counterparties_seen_once": 0,
+      "tx_per_counterparty": 7.0
     },
     "redflag_facts": {
       "RF1": {
@@ -8822,6 +8987,10 @@
         "evidence": []
       },
       "RF7": {
+        "present": false,
+        "evidence": []
+      },
+      "RF8": {
         "present": false,
         "evidence": []
       }
@@ -9718,7 +9887,10 @@
       },
       "currencies": {
         "Euro": 70
-      }
+      },
+      "distinct_counterparties": 6,
+      "counterparties_seen_once": 1,
+      "tx_per_counterparty": 11.67
     },
     "redflag_facts": {
       "RF1": {
@@ -9810,6 +9982,10 @@
         "evidence": []
       },
       "RF7": {
+        "present": false,
+        "evidence": []
+      },
+      "RF8": {
         "present": false,
         "evidence": []
       }
@@ -9909,7 +10085,10 @@
       },
       "currencies": {
         "US Dollar": 4
-      }
+      },
+      "distinct_counterparties": 4,
+      "counterparties_seen_once": 4,
+      "tx_per_counterparty": 1.0
     },
     "redflag_facts": {
       "RF1": {
@@ -9944,6 +10123,15 @@
       "RF7": {
         "present": false,
         "evidence": []
+      },
+      "RF8": {
+        "present": true,
+        "evidence": [
+          "T0001",
+          "T0002",
+          "T0003",
+          "T0004"
+        ]
       }
     },
     "truth": {
@@ -10886,7 +11074,10 @@
         "Euro": 3,
         "UK Pound": 1,
         "Ruble": 1
-      }
+      },
+      "distinct_counterparties": 28,
+      "counterparties_seen_once": 23,
+      "tx_per_counterparty": 2.61
     },
     "redflag_facts": {
       "RF1": {
@@ -11000,6 +11191,34 @@
       "RF7": {
         "present": false,
         "evidence": []
+      },
+      "RF8": {
+        "present": true,
+        "evidence": [
+          "T0009",
+          "T0052",
+          "T0053",
+          "T0054",
+          "T0055",
+          "T0056",
+          "T0057",
+          "T0058",
+          "T0059",
+          "T0060",
+          "T0061",
+          "T0062",
+          "T0063",
+          "T0064",
+          "T0065",
+          "T0066",
+          "T0067",
+          "T0068",
+          "T0069",
+          "T0070",
+          "T0071",
+          "T0072",
+          "T0073"
+        ]
       }
     },
     "truth": {
@@ -11145,7 +11364,10 @@
       },
       "currencies": {
         "US Dollar": 6
-      }
+      },
+      "distinct_counterparties": 4,
+      "counterparties_seen_once": 2,
+      "tx_per_counterparty": 1.5
     },
     "redflag_facts": {
       "RF1": {
@@ -11189,6 +11411,10 @@
           "T0002",
           "T0005"
         ]
+      },
+      "RF8": {
+        "present": false,
+        "evidence": []
       }
     },
     "truth": {
@@ -11589,7 +11815,10 @@
       },
       "currencies": {
         "US Dollar": 29
-      }
+      },
+      "distinct_counterparties": 3,
+      "counterparties_seen_once": 1,
+      "tx_per_counterparty": 9.67
     },
     "redflag_facts": {
       "RF1": {
@@ -11651,6 +11880,10 @@
         "evidence": []
       },
       "RF7": {
+        "present": false,
+        "evidence": []
+      },
+      "RF8": {
         "present": false,
         "evidence": []
       }
@@ -11872,7 +12105,10 @@
         "Euro": 6,
         "US Dollar": 7,
         "Mexican Peso": 1
-      }
+      },
+      "distinct_counterparties": 14,
+      "counterparties_seen_once": 14,
+      "tx_per_counterparty": 1.0
     },
     "redflag_facts": {
       "RF1": {
@@ -11917,6 +12153,25 @@
       "RF7": {
         "present": false,
         "evidence": []
+      },
+      "RF8": {
+        "present": true,
+        "evidence": [
+          "T0001",
+          "T0002",
+          "T0003",
+          "T0004",
+          "T0005",
+          "T0006",
+          "T0007",
+          "T0008",
+          "T0009",
+          "T0010",
+          "T0011",
+          "T0012",
+          "T0013",
+          "T0014"
+        ]
       }
     },
     "truth": {
@@ -12031,7 +12286,10 @@
         "US Dollar": 1,
         "Mexican Peso": 1,
         "Swiss Franc": 1
-      }
+      },
+      "distinct_counterparties": 4,
+      "counterparties_seen_once": 4,
+      "tx_per_counterparty": 1.0
     },
     "redflag_facts": {
       "RF1": {
@@ -12066,6 +12324,15 @@
       "RF7": {
         "present": false,
         "evidence": []
+      },
+      "RF8": {
+        "present": true,
+        "evidence": [
+          "T0001",
+          "T0002",
+          "T0003",
+          "T0004"
+        ]
       }
     },
     "truth": {
@@ -12326,7 +12593,10 @@
       },
       "currencies": {
         "Mexican Peso": 17
-      }
+      },
+      "distinct_counterparties": 4,
+      "counterparties_seen_once": 1,
+      "tx_per_counterparty": 4.25
     },
     "redflag_facts": {
       "RF1": {
@@ -12375,6 +12645,10 @@
         "evidence": []
       },
       "RF7": {
+        "present": false,
+        "evidence": []
+      },
+      "RF8": {
         "present": false,
         "evidence": []
       }
@@ -12630,7 +12904,10 @@
       },
       "currencies": {
         "US Dollar": 17
-      }
+      },
+      "distinct_counterparties": 17,
+      "counterparties_seen_once": 17,
+      "tx_per_counterparty": 1.0
     },
     "redflag_facts": {
       "RF1": {
@@ -12677,6 +12954,28 @@
       "RF7": {
         "present": false,
         "evidence": []
+      },
+      "RF8": {
+        "present": true,
+        "evidence": [
+          "T0001",
+          "T0002",
+          "T0003",
+          "T0004",
+          "T0005",
+          "T0006",
+          "T0007",
+          "T0008",
+          "T0009",
+          "T0010",
+          "T0011",
+          "T0012",
+          "T0013",
+          "T0014",
+          "T0015",
+          "T0016",
+          "T0017"
+        ]
       }
     },
     "truth": {
@@ -12842,7 +13141,10 @@
       },
       "currencies": {
         "US Dollar": 8
-      }
+      },
+      "distinct_counterparties": 4,
+      "counterparties_seen_once": 1,
+      "tx_per_counterparty": 2.0
     },
     "redflag_facts": {
       "RF1": {
@@ -12883,6 +13185,10 @@
         "evidence": []
       },
       "RF7": {
+        "present": false,
+        "evidence": []
+      },
+      "RF8": {
         "present": false,
         "evidence": []
       }
@@ -13545,7 +13851,10 @@
         "Swiss Franc": 1,
         "US Dollar": 3,
         "Yen": 1
-      }
+      },
+      "distinct_counterparties": 22,
+      "counterparties_seen_once": 19,
+      "tx_per_counterparty": 2.27
     },
     "redflag_facts": {
       "RF1": {
@@ -13633,6 +13942,30 @@
       "RF7": {
         "present": false,
         "evidence": []
+      },
+      "RF8": {
+        "present": true,
+        "evidence": [
+          "T0009",
+          "T0010",
+          "T0011",
+          "T0012",
+          "T0014",
+          "T0016",
+          "T0019",
+          "T0020",
+          "T0021",
+          "T0027",
+          "T0028",
+          "T0029",
+          "T0030",
+          "T0032",
+          "T0033",
+          "T0034",
+          "T0041",
+          "T0042",
+          "T0050"
+        ]
       }
     },
     "truth": {
@@ -13802,7 +14135,10 @@
         "US Dollar": 3,
         "Euro": 4,
         "Swiss Franc": 1
-      }
+      },
+      "distinct_counterparties": 8,
+      "counterparties_seen_once": 8,
+      "tx_per_counterparty": 1.0
     },
     "redflag_facts": {
       "RF1": {
@@ -13841,6 +14177,19 @@
       "RF7": {
         "present": false,
         "evidence": []
+      },
+      "RF8": {
+        "present": true,
+        "evidence": [
+          "T0001",
+          "T0002",
+          "T0003",
+          "T0004",
+          "T0005",
+          "T0006",
+          "T0007",
+          "T0008"
+        ]
       }
     },
     "truth": {
@@ -14069,7 +14418,10 @@
       },
       "currencies": {
         "US Dollar": 14
-      }
+      },
+      "distinct_counterparties": 3,
+      "counterparties_seen_once": 1,
+      "tx_per_counterparty": 4.67
     },
     "redflag_facts": {
       "RF1": {
@@ -14116,6 +14468,10 @@
         "evidence": []
       },
       "RF7": {
+        "present": false,
+        "evidence": []
+      },
+      "RF8": {
         "present": false,
         "evidence": []
       }
@@ -14422,7 +14778,10 @@
         "US Dollar": 15,
         "Euro": 4,
         "Swiss Franc": 2
-      }
+      },
+      "distinct_counterparties": 21,
+      "counterparties_seen_once": 21,
+      "tx_per_counterparty": 1.0
     },
     "redflag_facts": {
       "RF1": {
@@ -14474,6 +14833,32 @@
       "RF7": {
         "present": false,
         "evidence": []
+      },
+      "RF8": {
+        "present": true,
+        "evidence": [
+          "T0001",
+          "T0002",
+          "T0003",
+          "T0004",
+          "T0005",
+          "T0006",
+          "T0007",
+          "T0008",
+          "T0009",
+          "T0010",
+          "T0011",
+          "T0012",
+          "T0013",
+          "T0014",
+          "T0015",
+          "T0016",
+          "T0017",
+          "T0018",
+          "T0019",
+          "T0020",
+          "T0021"
+        ]
       }
     },
     "truth": {
@@ -14797,7 +15182,10 @@
       },
       "currencies": {
         "US Dollar": 21
-      }
+      },
+      "distinct_counterparties": 3,
+      "counterparties_seen_once": 0,
+      "tx_per_counterparty": 7.0
     },
     "redflag_facts": {
       "RF1": {
@@ -14847,6 +15235,10 @@
         "evidence": []
       },
       "RF7": {
+        "present": false,
+        "evidence": []
+      },
+      "RF8": {
         "present": false,
         "evidence": []
       }
@@ -15879,7 +16271,10 @@
       },
       "currencies": {
         "Saudi Riyal": 81
-      }
+      },
+      "distinct_counterparties": 6,
+      "counterparties_seen_once": 0,
+      "tx_per_counterparty": 13.5
     },
     "redflag_facts": {
       "RF1": {
@@ -16044,6 +16439,10 @@
           "T0080",
           "T0081"
         ]
+      },
+      "RF8": {
+        "present": false,
+        "evidence": []
       }
     },
     "truth": {
@@ -16428,7 +16827,10 @@
       },
       "currencies": {
         "Euro": 24
-      }
+      },
+      "distinct_counterparties": 11,
+      "counterparties_seen_once": 7,
+      "tx_per_counterparty": 2.18
     },
     "redflag_facts": {
       "RF1": {
@@ -16485,6 +16887,10 @@
         "evidence": []
       },
       "RF7": {
+        "present": false,
+        "evidence": []
+      },
+      "RF8": {
         "present": false,
         "evidence": []
       }
@@ -16608,7 +17014,10 @@
       },
       "currencies": {
         "Ruble": 6
-      }
+      },
+      "distinct_counterparties": 6,
+      "counterparties_seen_once": 6,
+      "tx_per_counterparty": 1.0
     },
     "redflag_facts": {
       "RF1": {
@@ -16645,6 +17054,17 @@
       "RF7": {
         "present": false,
         "evidence": []
+      },
+      "RF8": {
+        "present": true,
+        "evidence": [
+          "T0001",
+          "T0002",
+          "T0003",
+          "T0004",
+          "T0005",
+          "T0006"
+        ]
       }
     },
     "truth": {
@@ -17014,7 +17434,10 @@
         "Euro": 5,
         "Yuan": 1,
         "Swiss Franc": 1
-      }
+      },
+      "distinct_counterparties": 25,
+      "counterparties_seen_once": 24,
+      "tx_per_counterparty": 1.04
     },
     "redflag_facts": {
       "RF1": {
@@ -17081,6 +17504,35 @@
       "RF7": {
         "present": false,
         "evidence": []
+      },
+      "RF8": {
+        "present": true,
+        "evidence": [
+          "T0001",
+          "T0002",
+          "T0003",
+          "T0004",
+          "T0005",
+          "T0006",
+          "T0007",
+          "T0008",
+          "T0009",
+          "T0010",
+          "T0011",
+          "T0012",
+          "T0013",
+          "T0014",
+          "T0015",
+          "T0016",
+          "T0017",
+          "T0018",
+          "T0019",
+          "T0020",
+          "T0021",
+          "T0022",
+          "T0023",
+          "T0024"
+        ]
       }
     },
     "truth": {
@@ -17674,7 +18126,10 @@
       },
       "currencies": {
         "US Dollar": 43
-      }
+      },
+      "distinct_counterparties": 3,
+      "counterparties_seen_once": 1,
+      "tx_per_counterparty": 14.33
     },
     "redflag_facts": {
       "RF1": {
@@ -17746,6 +18201,10 @@
         "evidence": []
       },
       "RF7": {
+        "present": false,
+        "evidence": []
+      },
+      "RF8": {
         "present": false,
         "evidence": []
       }
@@ -18287,7 +18746,10 @@
         "Rupee": 2,
         "Shekel": 1,
         "US Dollar": 2
-      }
+      },
+      "distinct_counterparties": 28,
+      "counterparties_seen_once": 26,
+      "tx_per_counterparty": 1.43
     },
     "redflag_facts": {
       "RF1": {
@@ -18372,6 +18834,37 @@
       "RF7": {
         "present": false,
         "evidence": []
+      },
+      "RF8": {
+        "present": true,
+        "evidence": [
+          "T0003",
+          "T0004",
+          "T0005",
+          "T0008",
+          "T0009",
+          "T0010",
+          "T0011",
+          "T0013",
+          "T0014",
+          "T0016",
+          "T0017",
+          "T0018",
+          "T0020",
+          "T0021",
+          "T0022",
+          "T0023",
+          "T0024",
+          "T0025",
+          "T0027",
+          "T0028",
+          "T0029",
+          "T0030",
+          "T0032",
+          "T0033",
+          "T0038",
+          "T0039"
+        ]
       }
     },
     "truth": {
@@ -18679,7 +19172,10 @@
       "currencies": {
         "US Dollar": 17,
         "Rupee": 2
-      }
+      },
+      "distinct_counterparties": 18,
+      "counterparties_seen_once": 17,
+      "tx_per_counterparty": 1.06
     },
     "redflag_facts": {
       "RF1": {
@@ -18740,6 +19236,28 @@
       "RF7": {
         "present": false,
         "evidence": []
+      },
+      "RF8": {
+        "present": true,
+        "evidence": [
+          "T0001",
+          "T0002",
+          "T0003",
+          "T0004",
+          "T0005",
+          "T0006",
+          "T0007",
+          "T0008",
+          "T0009",
+          "T0010",
+          "T0011",
+          "T0012",
+          "T0013",
+          "T0014",
+          "T0015",
+          "T0016",
+          "T0019"
+        ]
       }
     },
     "truth": {
@@ -19785,7 +20303,10 @@
         "Australian Dollar": 77,
         "Euro": 3,
         "US Dollar": 1
-      }
+      },
+      "distinct_counterparties": 15,
+      "counterparties_seen_once": 11,
+      "tx_per_counterparty": 5.4
     },
     "redflag_facts": {
       "RF1": {
@@ -19897,6 +20418,22 @@
       "RF7": {
         "present": false,
         "evidence": []
+      },
+      "RF8": {
+        "present": true,
+        "evidence": [
+          "T0068",
+          "T0072",
+          "T0073",
+          "T0074",
+          "T0075",
+          "T0076",
+          "T0077",
+          "T0078",
+          "T0079",
+          "T0080",
+          "T0081"
+        ]
       }
     },
     "truth": {
@@ -20141,7 +20678,10 @@
       },
       "currencies": {
         "Brazil Real": 15
-      }
+      },
+      "distinct_counterparties": 13,
+      "counterparties_seen_once": 11,
+      "tx_per_counterparty": 1.15
     },
     "redflag_facts": {
       "RF1": {
@@ -20191,6 +20731,22 @@
       "RF7": {
         "present": false,
         "evidence": []
+      },
+      "RF8": {
+        "present": true,
+        "evidence": [
+          "T0001",
+          "T0002",
+          "T0004",
+          "T0005",
+          "T0007",
+          "T0008",
+          "T0009",
+          "T0010",
+          "T0011",
+          "T0012",
+          "T0014"
+        ]
       }
     },
     "truth": {
@@ -21226,7 +21782,10 @@
         "Yuan": 1,
         "Shekel": 1,
         "UK Pound": 1
-      }
+      },
+      "distinct_counterparties": 32,
+      "counterparties_seen_once": 27,
+      "tx_per_counterparty": 2.53
     },
     "redflag_facts": {
       "RF1": {
@@ -21355,6 +21914,38 @@
       "RF7": {
         "present": false,
         "evidence": []
+      },
+      "RF8": {
+        "present": true,
+        "evidence": [
+          "T0020",
+          "T0052",
+          "T0053",
+          "T0054",
+          "T0057",
+          "T0060",
+          "T0061",
+          "T0062",
+          "T0063",
+          "T0064",
+          "T0065",
+          "T0066",
+          "T0067",
+          "T0068",
+          "T0069",
+          "T0070",
+          "T0071",
+          "T0072",
+          "T0073",
+          "T0074",
+          "T0075",
+          "T0076",
+          "T0077",
+          "T0078",
+          "T0079",
+          "T0080",
+          "T0081"
+        ]
       }
     },
     "truth": {
@@ -23162,7 +23753,10 @@
       },
       "currencies": {
         "UK Pound": 144
-      }
+      },
+      "distinct_counterparties": 10,
+      "counterparties_seen_once": 0,
+      "tx_per_counterparty": 14.4
     },
     "redflag_facts": {
       "RF1": {
@@ -23339,6 +23933,10 @@
         "evidence": []
       },
       "RF7": {
+        "present": false,
+        "evidence": []
+      },
+      "RF8": {
         "present": false,
         "evidence": []
       }
@@ -23875,7 +24473,10 @@
       },
       "currencies": {
         "Euro": 40
-      }
+      },
+      "distinct_counterparties": 10,
+      "counterparties_seen_once": 8,
+      "tx_per_counterparty": 4.0
     },
     "redflag_facts": {
       "RF1": {
@@ -23917,6 +24518,19 @@
       "RF7": {
         "present": false,
         "evidence": []
+      },
+      "RF8": {
+        "present": true,
+        "evidence": [
+          "T0033",
+          "T0034",
+          "T0035",
+          "T0036",
+          "T0037",
+          "T0038",
+          "T0039",
+          "T0040"
+        ]
       }
     },
     "truth": {
@@ -24954,7 +25568,10 @@
       },
       "currencies": {
         "Euro": 81
-      }
+      },
+      "distinct_counterparties": 8,
+      "counterparties_seen_once": 2,
+      "tx_per_counterparty": 10.12
     },
     "redflag_facts": {
       "RF1": {
@@ -25067,6 +25684,10 @@
         "evidence": []
       },
       "RF7": {
+        "present": false,
+        "evidence": []
+      },
+      "RF8": {
         "present": false,
         "evidence": []
       }
@@ -25731,7 +26352,10 @@
       },
       "currencies": {
         "Euro": 51
-      }
+      },
+      "distinct_counterparties": 4,
+      "counterparties_seen_once": 1,
+      "tx_per_counterparty": 12.75
     },
     "redflag_facts": {
       "RF1": {
@@ -25810,6 +26434,10 @@
         "evidence": []
       },
       "RF7": {
+        "present": false,
+        "evidence": []
+      },
+      "RF8": {
         "present": false,
         "evidence": []
       }
@@ -25958,7 +26586,10 @@
       },
       "currencies": {
         "Euro": 8
-      }
+      },
+      "distinct_counterparties": 3,
+      "counterparties_seen_once": 0,
+      "tx_per_counterparty": 2.67
     },
     "redflag_facts": {
       "RF1": {
@@ -25995,6 +26626,10 @@
         "evidence": []
       },
       "RF7": {
+        "present": false,
+        "evidence": []
+      },
+      "RF8": {
         "present": false,
         "evidence": []
       }
@@ -26667,7 +27302,10 @@
         "Ruble": 3,
         "Yen": 2,
         "Shekel": 1
-      }
+      },
+      "distinct_counterparties": 19,
+      "counterparties_seen_once": 16,
+      "tx_per_counterparty": 2.68
     },
     "redflag_facts": {
       "RF1": {
@@ -26732,6 +27370,27 @@
       "RF7": {
         "present": false,
         "evidence": []
+      },
+      "RF8": {
+        "present": true,
+        "evidence": [
+          "T0020",
+          "T0025",
+          "T0026",
+          "T0027",
+          "T0029",
+          "T0030",
+          "T0032",
+          "T0033",
+          "T0034",
+          "T0038",
+          "T0039",
+          "T0040",
+          "T0043",
+          "T0044",
+          "T0045",
+          "T0051"
+        ]
       }
     },
     "truth": {
@@ -27145,7 +27804,10 @@
         "Shekel": 1,
         "Swiss Franc": 1,
         "Saudi Riyal": 1
-      }
+      },
+      "distinct_counterparties": 28,
+      "counterparties_seen_once": 28,
+      "tx_per_counterparty": 1.0
     },
     "redflag_facts": {
       "RF1": {
@@ -27218,6 +27880,39 @@
       "RF7": {
         "present": false,
         "evidence": []
+      },
+      "RF8": {
+        "present": true,
+        "evidence": [
+          "T0001",
+          "T0002",
+          "T0003",
+          "T0004",
+          "T0005",
+          "T0006",
+          "T0007",
+          "T0008",
+          "T0009",
+          "T0010",
+          "T0011",
+          "T0012",
+          "T0013",
+          "T0014",
+          "T0015",
+          "T0016",
+          "T0017",
+          "T0018",
+          "T0019",
+          "T0020",
+          "T0021",
+          "T0022",
+          "T0023",
+          "T0024",
+          "T0025",
+          "T0026",
+          "T0027",
+          "T0028"
+        ]
       }
     },
     "truth": {
@@ -28090,7 +28785,10 @@
       },
       "currencies": {
         "Euro": 66
-      }
+      },
+      "distinct_counterparties": 20,
+      "counterparties_seen_once": 14,
+      "tx_per_counterparty": 3.3
     },
     "redflag_facts": {
       "RF1": {
@@ -28174,6 +28872,25 @@
       "RF7": {
         "present": false,
         "evidence": []
+      },
+      "RF8": {
+        "present": true,
+        "evidence": [
+          "T0016",
+          "T0019",
+          "T0020",
+          "T0021",
+          "T0024",
+          "T0029",
+          "T0032",
+          "T0039",
+          "T0040",
+          "T0043",
+          "T0044",
+          "T0045",
+          "T0046",
+          "T0056"
+        ]
       }
     },
     "truth": {
@@ -29181,7 +29898,10 @@
       },
       "currencies": {
         "Saudi Riyal": 78
-      }
+      },
+      "distinct_counterparties": 5,
+      "counterparties_seen_once": 0,
+      "tx_per_counterparty": 15.6
     },
     "redflag_facts": {
       "RF1": {
@@ -29337,6 +30057,10 @@
           "T0077",
           "T0078"
         ]
+      },
+      "RF8": {
+        "present": false,
+        "evidence": []
       }
     },
     "truth": {
@@ -29654,7 +30378,10 @@
       },
       "currencies": {
         "Yuan": 19
-      }
+      },
+      "distinct_counterparties": 7,
+      "counterparties_seen_once": 3,
+      "tx_per_counterparty": 2.71
     },
     "redflag_facts": {
       "RF1": {
@@ -29700,6 +30427,10 @@
         "evidence": []
       },
       "RF7": {
+        "present": false,
+        "evidence": []
+      },
+      "RF8": {
         "present": false,
         "evidence": []
       }
@@ -29908,7 +30639,10 @@
       },
       "currencies": {
         "Yuan": 13
-      }
+      },
+      "distinct_counterparties": 7,
+      "counterparties_seen_once": 6,
+      "tx_per_counterparty": 1.86
     },
     "redflag_facts": {
       "RF1": {
@@ -29952,6 +30686,17 @@
       "RF7": {
         "present": false,
         "evidence": []
+      },
+      "RF8": {
+        "present": true,
+        "evidence": [
+          "T0006",
+          "T0007",
+          "T0008",
+          "T0009",
+          "T0010",
+          "T0011"
+        ]
       }
     },
     "truth": {
@@ -30990,7 +31735,10 @@
       },
       "currencies": {
         "Ruble": 82
-      }
+      },
+      "distinct_counterparties": 9,
+      "counterparties_seen_once": 4,
+      "tx_per_counterparty": 9.11
     },
     "redflag_facts": {
       "RF1": {
@@ -31108,6 +31856,10 @@
         "evidence": []
       },
       "RF7": {
+        "present": false,
+        "evidence": []
+      },
+      "RF8": {
         "present": false,
         "evidence": []
       }
@@ -31473,7 +32225,10 @@
       },
       "currencies": {
         "Yuan": 26
-      }
+      },
+      "distinct_counterparties": 6,
+      "counterparties_seen_once": 2,
+      "tx_per_counterparty": 4.33
     },
     "redflag_facts": {
       "RF1": {
@@ -31517,6 +32272,10 @@
         "evidence": []
       },
       "RF7": {
+        "present": false,
+        "evidence": []
+      },
+      "RF8": {
         "present": false,
         "evidence": []
       }
@@ -31865,7 +32624,10 @@
         "Euro": 4,
         "Yen": 1,
         "UK Pound": 1
-      }
+      },
+      "distinct_counterparties": 23,
+      "counterparties_seen_once": 22,
+      "tx_per_counterparty": 1.04
     },
     "redflag_facts": {
       "RF1": {
@@ -31927,6 +32689,33 @@
       "RF7": {
         "present": false,
         "evidence": []
+      },
+      "RF8": {
+        "present": true,
+        "evidence": [
+          "T0002",
+          "T0003",
+          "T0004",
+          "T0005",
+          "T0006",
+          "T0007",
+          "T0008",
+          "T0009",
+          "T0010",
+          "T0011",
+          "T0012",
+          "T0013",
+          "T0014",
+          "T0015",
+          "T0016",
+          "T0017",
+          "T0018",
+          "T0020",
+          "T0021",
+          "T0022",
+          "T0023",
+          "T0024"
+        ]
       }
     },
     "truth": {
@@ -33384,7 +34173,10 @@
       },
       "currencies": {
         "Euro": 115
-      }
+      },
+      "distinct_counterparties": 19,
+      "counterparties_seen_once": 11,
+      "tx_per_counterparty": 6.05
     },
     "redflag_facts": {
       "RF1": {
@@ -33542,6 +34334,10 @@
         "evidence": []
       },
       "RF7": {
+        "present": false,
+        "evidence": []
+      },
+      "RF8": {
         "present": false,
         "evidence": []
       }
@@ -33992,7 +34788,10 @@
       },
       "currencies": {
         "US Dollar": 32
-      }
+      },
+      "distinct_counterparties": 4,
+      "counterparties_seen_once": 0,
+      "tx_per_counterparty": 8.0
     },
     "redflag_facts": {
       "RF1": {
@@ -34057,6 +34856,10 @@
         "evidence": []
       },
       "RF7": {
+        "present": false,
+        "evidence": []
+      },
+      "RF8": {
         "present": false,
         "evidence": []
       }
@@ -34186,7 +34989,10 @@
         "US Dollar": 4,
         "Euro": 1,
         "Mexican Peso": 1
-      }
+      },
+      "distinct_counterparties": 6,
+      "counterparties_seen_once": 6,
+      "tx_per_counterparty": 1.0
     },
     "redflag_facts": {
       "RF1": {
@@ -34230,6 +35036,17 @@
       "RF7": {
         "present": false,
         "evidence": []
+      },
+      "RF8": {
+        "present": true,
+        "evidence": [
+          "T0001",
+          "T0002",
+          "T0003",
+          "T0004",
+          "T0005",
+          "T0006"
+        ]
       }
     },
     "truth": {
@@ -35165,7 +35982,10 @@
       },
       "currencies": {
         "US Dollar": 73
-      }
+      },
+      "distinct_counterparties": 4,
+      "counterparties_seen_once": 1,
+      "tx_per_counterparty": 18.25
     },
     "redflag_facts": {
       "RF1": {
@@ -35237,6 +36057,10 @@
         "evidence": []
       },
       "RF7": {
+        "present": false,
+        "evidence": []
+      },
+      "RF8": {
         "present": false,
         "evidence": []
       }
@@ -35494,7 +36318,10 @@
       },
       "currencies": {
         "Australian Dollar": 17
-      }
+      },
+      "distinct_counterparties": 3,
+      "counterparties_seen_once": 1,
+      "tx_per_counterparty": 5.67
     },
     "redflag_facts": {
       "RF1": {
@@ -35544,6 +36371,10 @@
         "evidence": []
       },
       "RF7": {
+        "present": false,
+        "evidence": []
+      },
+      "RF8": {
         "present": false,
         "evidence": []
       }
@@ -35728,7 +36559,10 @@
       },
       "currencies": {
         "Euro": 11
-      }
+      },
+      "distinct_counterparties": 11,
+      "counterparties_seen_once": 11,
+      "tx_per_counterparty": 1.0
     },
     "redflag_facts": {
       "RF1": {
@@ -35774,6 +36608,22 @@
       "RF7": {
         "present": false,
         "evidence": []
+      },
+      "RF8": {
+        "present": true,
+        "evidence": [
+          "T0001",
+          "T0002",
+          "T0003",
+          "T0004",
+          "T0005",
+          "T0006",
+          "T0007",
+          "T0008",
+          "T0009",
+          "T0010",
+          "T0011"
+        ]
       }
     },
     "truth": {
@@ -36040,7 +36890,10 @@
       },
       "currencies": {
         "Euro": 17
-      }
+      },
+      "distinct_counterparties": 3,
+      "counterparties_seen_once": 1,
+      "tx_per_counterparty": 5.67
     },
     "redflag_facts": {
       "RF1": {
@@ -36090,6 +36943,10 @@
         "evidence": []
       },
       "RF7": {
+        "present": false,
+        "evidence": []
+      },
+      "RF8": {
         "present": false,
         "evidence": []
       }
@@ -36189,7 +37046,10 @@
       },
       "currencies": {
         "Brazil Real": 4
-      }
+      },
+      "distinct_counterparties": 4,
+      "counterparties_seen_once": 4,
+      "tx_per_counterparty": 1.0
     },
     "redflag_facts": {
       "RF1": {
@@ -36224,6 +37084,15 @@
       "RF7": {
         "present": false,
         "evidence": []
+      },
+      "RF8": {
+        "present": true,
+        "evidence": [
+          "T0001",
+          "T0002",
+          "T0003",
+          "T0004"
+        ]
       }
     },
     "truth": {
@@ -36490,7 +37359,10 @@
       },
       "currencies": {
         "Euro": 18
-      }
+      },
+      "distinct_counterparties": 12,
+      "counterparties_seen_once": 11,
+      "tx_per_counterparty": 1.5
     },
     "redflag_facts": {
       "RF1": {
@@ -36543,6 +37415,22 @@
       "RF7": {
         "present": false,
         "evidence": []
+      },
+      "RF8": {
+        "present": true,
+        "evidence": [
+          "T0001",
+          "T0004",
+          "T0005",
+          "T0006",
+          "T0008",
+          "T0009",
+          "T0011",
+          "T0012",
+          "T0013",
+          "T0014",
+          "T0016"
+        ]
       }
     },
     "truth": {
@@ -37528,7 +38416,10 @@
       "currencies": {
         "Saudi Riyal": 75,
         "Australian Dollar": 1
-      }
+      },
+      "distinct_counterparties": 20,
+      "counterparties_seen_once": 12,
+      "tx_per_counterparty": 3.8
     },
     "redflag_facts": {
       "RF1": {
@@ -37632,6 +38523,10 @@
         "evidence": []
       },
       "RF7": {
+        "present": false,
+        "evidence": []
+      },
+      "RF8": {
         "present": false,
         "evidence": []
       }
@@ -38223,7 +39118,10 @@
         "US Dollar": 8,
         "Canadian Dollar": 1,
         "Yuan": 1
-      }
+      },
+      "distinct_counterparties": 27,
+      "counterparties_seen_once": 25,
+      "tx_per_counterparty": 1.59
     },
     "redflag_facts": {
       "RF1": {
@@ -38304,6 +39202,36 @@
       "RF7": {
         "present": false,
         "evidence": []
+      },
+      "RF8": {
+        "present": true,
+        "evidence": [
+          "T0007",
+          "T0008",
+          "T0009",
+          "T0012",
+          "T0013",
+          "T0014",
+          "T0015",
+          "T0016",
+          "T0017",
+          "T0018",
+          "T0019",
+          "T0020",
+          "T0021",
+          "T0022",
+          "T0023",
+          "T0024",
+          "T0025",
+          "T0026",
+          "T0029",
+          "T0030",
+          "T0033",
+          "T0034",
+          "T0037",
+          "T0038",
+          "T0039"
+        ]
       }
     },
     "truth": {
@@ -38658,7 +39586,10 @@
       },
       "currencies": {
         "Euro": 23
-      }
+      },
+      "distinct_counterparties": 3,
+      "counterparties_seen_once": 1,
+      "tx_per_counterparty": 7.67
     },
     "redflag_facts": {
       "RF1": {
@@ -38710,6 +39641,10 @@
         "evidence": []
       },
       "RF7": {
+        "present": false,
+        "evidence": []
+      },
+      "RF8": {
         "present": false,
         "evidence": []
       }
@@ -39054,7 +39989,10 @@
       },
       "currencies": {
         "US Dollar": 24
-      }
+      },
+      "distinct_counterparties": 17,
+      "counterparties_seen_once": 14,
+      "tx_per_counterparty": 1.41
     },
     "redflag_facts": {
       "RF1": {
@@ -39113,6 +40051,25 @@
       "RF7": {
         "present": false,
         "evidence": []
+      },
+      "RF8": {
+        "present": true,
+        "evidence": [
+          "T0004",
+          "T0005",
+          "T0006",
+          "T0007",
+          "T0008",
+          "T0009",
+          "T0010",
+          "T0012",
+          "T0013",
+          "T0014",
+          "T0016",
+          "T0018",
+          "T0019",
+          "T0020"
+        ]
       }
     },
     "truth": {
@@ -39558,7 +40515,10 @@
         "Swiss Franc": 1,
         "Brazil Real": 3,
         "Rupee": 1
-      }
+      },
+      "distinct_counterparties": 19,
+      "counterparties_seen_once": 16,
+      "tx_per_counterparty": 1.63
     },
     "redflag_facts": {
       "RF1": {
@@ -39620,6 +40580,27 @@
       "RF7": {
         "present": false,
         "evidence": []
+      },
+      "RF8": {
+        "present": true,
+        "evidence": [
+          "T0012",
+          "T0016",
+          "T0018",
+          "T0019",
+          "T0020",
+          "T0021",
+          "T0022",
+          "T0023",
+          "T0024",
+          "T0025",
+          "T0026",
+          "T0027",
+          "T0028",
+          "T0029",
+          "T0030",
+          "T0031"
+        ]
       }
     },
     "truth": {
@@ -39848,7 +40829,10 @@
         "Shekel": 1,
         "Saudi Riyal": 1,
         "Swiss Franc": 1
-      }
+      },
+      "distinct_counterparties": 13,
+      "counterparties_seen_once": 13,
+      "tx_per_counterparty": 1.0
     },
     "redflag_facts": {
       "RF1": {
@@ -39896,6 +40880,24 @@
       "RF7": {
         "present": false,
         "evidence": []
+      },
+      "RF8": {
+        "present": true,
+        "evidence": [
+          "T0001",
+          "T0002",
+          "T0003",
+          "T0004",
+          "T0005",
+          "T0006",
+          "T0007",
+          "T0008",
+          "T0009",
+          "T0010",
+          "T0011",
+          "T0012",
+          "T0013"
+        ]
       }
     },
     "truth": {
@@ -40847,7 +41849,10 @@
       },
       "currencies": {
         "Saudi Riyal": 73
-      }
+      },
+      "distinct_counterparties": 7,
+      "counterparties_seen_once": 1,
+      "tx_per_counterparty": 10.43
     },
     "redflag_facts": {
       "RF1": {
@@ -41010,6 +42015,10 @@
           "T0072",
           "T0073"
         ]
+      },
+      "RF8": {
+        "present": false,
+        "evidence": []
       }
     },
     "truth": {
@@ -41358,7 +42367,10 @@
       },
       "currencies": {
         "Swiss Franc": 21
-      }
+      },
+      "distinct_counterparties": 14,
+      "counterparties_seen_once": 12,
+      "tx_per_counterparty": 1.5
     },
     "redflag_facts": {
       "RF1": {
@@ -41414,6 +42426,23 @@
       "RF7": {
         "present": false,
         "evidence": []
+      },
+      "RF8": {
+        "present": true,
+        "evidence": [
+          "T0010",
+          "T0011",
+          "T0012",
+          "T0013",
+          "T0014",
+          "T0015",
+          "T0016",
+          "T0017",
+          "T0018",
+          "T0019",
+          "T0020",
+          "T0021"
+        ]
       }
     },
     "truth": {
@@ -42164,7 +43193,10 @@
       },
       "currencies": {
         "Canadian Dollar": 57
-      }
+      },
+      "distinct_counterparties": 4,
+      "counterparties_seen_once": 1,
+      "tx_per_counterparty": 14.25
     },
     "redflag_facts": {
       "RF1": {
@@ -42229,6 +43261,10 @@
         "evidence": []
       },
       "RF7": {
+        "present": false,
+        "evidence": []
+      },
+      "RF8": {
         "present": false,
         "evidence": []
       }
@@ -42460,7 +43496,10 @@
       },
       "currencies": {
         "US Dollar": 15
-      }
+      },
+      "distinct_counterparties": 15,
+      "counterparties_seen_once": 15,
+      "tx_per_counterparty": 1.0
     },
     "redflag_facts": {
       "RF1": {
@@ -42504,6 +43543,26 @@
       "RF7": {
         "present": false,
         "evidence": []
+      },
+      "RF8": {
+        "present": true,
+        "evidence": [
+          "T0001",
+          "T0002",
+          "T0003",
+          "T0004",
+          "T0005",
+          "T0006",
+          "T0007",
+          "T0008",
+          "T0009",
+          "T0010",
+          "T0011",
+          "T0012",
+          "T0013",
+          "T0014",
+          "T0015"
+        ]
       }
     },
     "truth": {
@@ -42847,7 +43906,10 @@
         "US Dollar": 17,
         "Euro": 3,
         "UK Pound": 3
-      }
+      },
+      "distinct_counterparties": 9,
+      "counterparties_seen_once": 7,
+      "tx_per_counterparty": 2.56
     },
     "redflag_facts": {
       "RF1": {
@@ -42892,6 +43954,18 @@
       "RF7": {
         "present": false,
         "evidence": []
+      },
+      "RF8": {
+        "present": true,
+        "evidence": [
+          "T0006",
+          "T0007",
+          "T0010",
+          "T0011",
+          "T0012",
+          "T0013",
+          "T0014"
+        ]
       }
     },
     "truth": {
@@ -43190,7 +44264,10 @@
       },
       "currencies": {
         "Australian Dollar": 20
-      }
+      },
+      "distinct_counterparties": 13,
+      "counterparties_seen_once": 11,
+      "tx_per_counterparty": 1.54
     },
     "redflag_facts": {
       "RF1": {
@@ -43241,6 +44318,22 @@
       "RF7": {
         "present": false,
         "evidence": []
+      },
+      "RF8": {
+        "present": true,
+        "evidence": [
+          "T0009",
+          "T0010",
+          "T0011",
+          "T0012",
+          "T0013",
+          "T0015",
+          "T0016",
+          "T0017",
+          "T0018",
+          "T0019",
+          "T0020"
+        ]
       }
     },
     "truth": {
@@ -43798,7 +44891,10 @@
       },
       "currencies": {
         "US Dollar": 41
-      }
+      },
+      "distinct_counterparties": 5,
+      "counterparties_seen_once": 0,
+      "tx_per_counterparty": 8.2
     },
     "redflag_facts": {
       "RF1": {
@@ -43872,6 +44968,10 @@
         ]
       },
       "RF7": {
+        "present": false,
+        "evidence": []
+      },
+      "RF8": {
         "present": false,
         "evidence": []
       }
@@ -44720,7 +45820,10 @@
       },
       "currencies": {
         "Euro": 66
-      }
+      },
+      "distinct_counterparties": 6,
+      "counterparties_seen_once": 0,
+      "tx_per_counterparty": 11.0
     },
     "redflag_facts": {
       "RF1": {
@@ -44806,6 +45909,10 @@
         "evidence": []
       },
       "RF7": {
+        "present": false,
+        "evidence": []
+      },
+      "RF8": {
         "present": false,
         "evidence": []
       }
@@ -44990,7 +46097,10 @@
       },
       "currencies": {
         "US Dollar": 11
-      }
+      },
+      "distinct_counterparties": 4,
+      "counterparties_seen_once": 2,
+      "tx_per_counterparty": 2.75
     },
     "redflag_facts": {
       "RF1": {
@@ -45023,6 +46133,10 @@
         "evidence": []
       },
       "RF7": {
+        "present": false,
+        "evidence": []
+      },
+      "RF8": {
         "present": false,
         "evidence": []
       }
@@ -45231,7 +46345,10 @@
       },
       "currencies": {
         "US Dollar": 13
-      }
+      },
+      "distinct_counterparties": 10,
+      "counterparties_seen_once": 8,
+      "tx_per_counterparty": 1.3
     },
     "redflag_facts": {
       "RF1": {
@@ -45279,6 +46396,19 @@
       "RF7": {
         "present": false,
         "evidence": []
+      },
+      "RF8": {
+        "present": true,
+        "evidence": [
+          "T0001",
+          "T0002",
+          "T0006",
+          "T0008",
+          "T0009",
+          "T0010",
+          "T0012",
+          "T0013"
+        ]
       }
     },
     "truth": {
@@ -46727,7 +47857,10 @@
       },
       "currencies": {
         "US Dollar": 116
-      }
+      },
+      "distinct_counterparties": 9,
+      "counterparties_seen_once": 2,
+      "tx_per_counterparty": 12.89
     },
     "redflag_facts": {
       "RF1": {
@@ -46881,6 +48014,10 @@
         "evidence": []
       },
       "RF7": {
+        "present": false,
+        "evidence": []
+      },
+      "RF8": {
         "present": false,
         "evidence": []
       }
@@ -48668,7 +49805,10 @@
       "currencies": {
         "Euro": 143,
         "US Dollar": 1
-      }
+      },
+      "distinct_counterparties": 22,
+      "counterparties_seen_once": 10,
+      "tx_per_counterparty": 6.55
     },
     "redflag_facts": {
       "RF1": {
@@ -48831,6 +49971,10 @@
         "evidence": []
       },
       "RF7": {
+        "present": false,
+        "evidence": []
+      },
+      "RF8": {
         "present": false,
         "evidence": []
       }
@@ -49819,7 +50963,10 @@
       },
       "currencies": {
         "Saudi Riyal": 76
-      }
+      },
+      "distinct_counterparties": 22,
+      "counterparties_seen_once": 14,
+      "tx_per_counterparty": 3.45
     },
     "redflag_facts": {
       "RF1": {
@@ -49945,6 +51092,10 @@
           "T0013",
           "T0076"
         ]
+      },
+      "RF8": {
+        "present": false,
+        "evidence": []
       }
     },
     "truth": {
@@ -50811,7 +51962,10 @@
       },
       "currencies": {
         "Euro": 66
-      }
+      },
+      "distinct_counterparties": 6,
+      "counterparties_seen_once": 1,
+      "tx_per_counterparty": 11.0
     },
     "redflag_facts": {
       "RF1": {
@@ -50879,6 +52033,10 @@
         "evidence": []
       },
       "RF7": {
+        "present": false,
+        "evidence": []
+      },
+      "RF8": {
         "present": false,
         "evidence": []
       }
@@ -51312,7 +52470,10 @@
       },
       "currencies": {
         "US Dollar": 31
-      }
+      },
+      "distinct_counterparties": 12,
+      "counterparties_seen_once": 5,
+      "tx_per_counterparty": 2.58
     },
     "redflag_facts": {
       "RF1": {
@@ -51384,6 +52545,10 @@
         "evidence": []
       },
       "RF7": {
+        "present": false,
+        "evidence": []
+      },
+      "RF8": {
         "present": false,
         "evidence": []
       }
@@ -52125,7 +53290,10 @@
         "US Dollar": 54,
         "Euro": 2,
         "Australian Dollar": 1
-      }
+      },
+      "distinct_counterparties": 24,
+      "counterparties_seen_once": 22,
+      "tx_per_counterparty": 2.38
     },
     "redflag_facts": {
       "RF1": {
@@ -52220,6 +53388,33 @@
       "RF7": {
         "present": false,
         "evidence": []
+      },
+      "RF8": {
+        "present": true,
+        "evidence": [
+          "T0021",
+          "T0022",
+          "T0023",
+          "T0029",
+          "T0033",
+          "T0034",
+          "T0035",
+          "T0043",
+          "T0044",
+          "T0045",
+          "T0046",
+          "T0047",
+          "T0048",
+          "T0049",
+          "T0050",
+          "T0051",
+          "T0052",
+          "T0053",
+          "T0054",
+          "T0055",
+          "T0056",
+          "T0057"
+        ]
       }
     },
     "truth": {
@@ -53184,7 +54379,10 @@
       },
       "currencies": {
         "Euro": 73
-      }
+      },
+      "distinct_counterparties": 6,
+      "counterparties_seen_once": 0,
+      "tx_per_counterparty": 12.17
     },
     "redflag_facts": {
       "RF1": {
@@ -53269,6 +54467,10 @@
         "evidence": []
       },
       "RF7": {
+        "present": false,
+        "evidence": []
+      },
+      "RF8": {
         "present": false,
         "evidence": []
       }
@@ -53610,7 +54812,10 @@
       },
       "currencies": {
         "Rupee": 24
-      }
+      },
+      "distinct_counterparties": 3,
+      "counterparties_seen_once": 1,
+      "tx_per_counterparty": 8.0
     },
     "redflag_facts": {
       "RF1": {
@@ -53663,6 +54868,10 @@
         "evidence": []
       },
       "RF7": {
+        "present": false,
+        "evidence": []
+      },
+      "RF8": {
         "present": false,
         "evidence": []
       }
@@ -54055,7 +55264,10 @@
       },
       "currencies": {
         "Euro": 28
-      }
+      },
+      "distinct_counterparties": 7,
+      "counterparties_seen_once": 5,
+      "tx_per_counterparty": 4.0
     },
     "redflag_facts": {
       "RF1": {
@@ -54109,6 +55321,16 @@
       "RF7": {
         "present": false,
         "evidence": []
+      },
+      "RF8": {
+        "present": true,
+        "evidence": [
+          "T0001",
+          "T0012",
+          "T0019",
+          "T0023",
+          "T0028"
+        ]
       }
     },
     "truth": {
@@ -54321,7 +55543,10 @@
         "Yen": 1,
         "Saudi Riyal": 1,
         "Rupee": 1
-      }
+      },
+      "distinct_counterparties": 13,
+      "counterparties_seen_once": 13,
+      "tx_per_counterparty": 1.0
     },
     "redflag_facts": {
       "RF1": {
@@ -54365,6 +55590,24 @@
       "RF7": {
         "present": false,
         "evidence": []
+      },
+      "RF8": {
+        "present": true,
+        "evidence": [
+          "T0001",
+          "T0002",
+          "T0003",
+          "T0004",
+          "T0005",
+          "T0006",
+          "T0007",
+          "T0008",
+          "T0009",
+          "T0010",
+          "T0011",
+          "T0012",
+          "T0013"
+        ]
       }
     },
     "truth": {
@@ -55173,7 +56416,10 @@
         "US Dollar": 1,
         "Australian Dollar": 1,
         "Mexican Peso": 1
-      }
+      },
+      "distinct_counterparties": 14,
+      "counterparties_seen_once": 10,
+      "tx_per_counterparty": 4.36
     },
     "redflag_facts": {
       "RF1": {
@@ -55279,6 +56525,21 @@
       "RF7": {
         "present": false,
         "evidence": []
+      },
+      "RF8": {
+        "present": true,
+        "evidence": [
+          "T0014",
+          "T0017",
+          "T0018",
+          "T0019",
+          "T0020",
+          "T0021",
+          "T0022",
+          "T0030",
+          "T0032",
+          "T0033"
+        ]
       }
     },
     "truth": {
@@ -56139,7 +57400,10 @@
         "Euro": 2,
         "Rupee": 1,
         "Yuan": 1
-      }
+      },
+      "distinct_counterparties": 17,
+      "counterparties_seen_once": 15,
+      "tx_per_counterparty": 3.88
     },
     "redflag_facts": {
       "RF1": {
@@ -56243,6 +57507,26 @@
       "RF7": {
         "present": false,
         "evidence": []
+      },
+      "RF8": {
+        "present": true,
+        "evidence": [
+          "T0007",
+          "T0038",
+          "T0042",
+          "T0046",
+          "T0050",
+          "T0051",
+          "T0052",
+          "T0053",
+          "T0054",
+          "T0055",
+          "T0056",
+          "T0057",
+          "T0061",
+          "T0065",
+          "T0066"
+        ]
       }
     },
     "truth": {
@@ -57247,7 +58531,10 @@
       },
       "currencies": {
         "US Dollar": 78
-      }
+      },
+      "distinct_counterparties": 6,
+      "counterparties_seen_once": 1,
+      "tx_per_counterparty": 13.0
     },
     "redflag_facts": {
       "RF1": {
@@ -57334,6 +58621,10 @@
         "evidence": []
       },
       "RF7": {
+        "present": false,
+        "evidence": []
+      },
+      "RF8": {
         "present": false,
         "evidence": []
       }
@@ -58328,7 +59619,10 @@
         "Brazil Real": 1,
         "Mexican Peso": 2,
         "Euro": 1
-      }
+      },
+      "distinct_counterparties": 10,
+      "counterparties_seen_once": 6,
+      "tx_per_counterparty": 7.8
     },
     "redflag_facts": {
       "RF1": {
@@ -58391,6 +59685,10 @@
         "evidence": []
       },
       "RF7": {
+        "present": false,
+        "evidence": []
+      },
+      "RF8": {
         "present": false,
         "evidence": []
       }
@@ -58668,7 +59966,10 @@
       },
       "currencies": {
         "US Dollar": 18
-      }
+      },
+      "distinct_counterparties": 9,
+      "counterparties_seen_once": 0,
+      "tx_per_counterparty": 2.0
     },
     "redflag_facts": {
       "RF1": {
@@ -58713,6 +60014,10 @@
         "evidence": []
       },
       "RF7": {
+        "present": false,
+        "evidence": []
+      },
+      "RF8": {
         "present": false,
         "evidence": []
       }
@@ -59669,7 +60974,10 @@
       "currencies": {
         "Yuan": 45,
         "US Dollar": 30
-      }
+      },
+      "distinct_counterparties": 6,
+      "counterparties_seen_once": 1,
+      "tx_per_counterparty": 12.5
     },
     "redflag_facts": {
       "RF1": {
@@ -59745,6 +61053,10 @@
         "evidence": []
       },
       "RF7": {
+        "present": false,
+        "evidence": []
+      },
+      "RF8": {
         "present": false,
         "evidence": []
       }
@@ -60038,7 +61350,10 @@
       },
       "currencies": {
         "US Dollar": 20
-      }
+      },
+      "distinct_counterparties": 4,
+      "counterparties_seen_once": 2,
+      "tx_per_counterparty": 5.0
     },
     "redflag_facts": {
       "RF1": {
@@ -60087,6 +61402,10 @@
         "evidence": []
       },
       "RF7": {
+        "present": false,
+        "evidence": []
+      },
+      "RF8": {
         "present": false,
         "evidence": []
       }
@@ -60527,7 +61846,10 @@
       "currencies": {
         "US Dollar": 31,
         "Euro": 1
-      }
+      },
+      "distinct_counterparties": 17,
+      "counterparties_seen_once": 14,
+      "tx_per_counterparty": 1.88
     },
     "redflag_facts": {
       "RF1": {
@@ -60590,6 +61912,25 @@
       "RF7": {
         "present": false,
         "evidence": []
+      },
+      "RF8": {
+        "present": true,
+        "evidence": [
+          "T0004",
+          "T0008",
+          "T0009",
+          "T0011",
+          "T0012",
+          "T0015",
+          "T0016",
+          "T0019",
+          "T0020",
+          "T0021",
+          "T0022",
+          "T0023",
+          "T0028",
+          "T0032"
+        ]
       }
     },
     "truth": {
@@ -60862,7 +62203,10 @@
       },
       "currencies": {
         "US Dollar": 17
-      }
+      },
+      "distinct_counterparties": 16,
+      "counterparties_seen_once": 15,
+      "tx_per_counterparty": 1.06
     },
     "redflag_facts": {
       "RF1": {
@@ -60918,6 +62262,26 @@
       "RF7": {
         "present": false,
         "evidence": []
+      },
+      "RF8": {
+        "present": true,
+        "evidence": [
+          "T0002",
+          "T0003",
+          "T0005",
+          "T0006",
+          "T0007",
+          "T0008",
+          "T0009",
+          "T0010",
+          "T0011",
+          "T0012",
+          "T0013",
+          "T0014",
+          "T0015",
+          "T0016",
+          "T0017"
+        ]
       }
     },
     "truth": {
@@ -61185,7 +62549,10 @@
       },
       "currencies": {
         "Euro": 17
-      }
+      },
+      "distinct_counterparties": 17,
+      "counterparties_seen_once": 17,
+      "tx_per_counterparty": 1.0
     },
     "redflag_facts": {
       "RF1": {
@@ -61233,6 +62600,28 @@
       "RF7": {
         "present": false,
         "evidence": []
+      },
+      "RF8": {
+        "present": true,
+        "evidence": [
+          "T0001",
+          "T0002",
+          "T0003",
+          "T0004",
+          "T0005",
+          "T0006",
+          "T0007",
+          "T0008",
+          "T0009",
+          "T0010",
+          "T0011",
+          "T0012",
+          "T0013",
+          "T0014",
+          "T0015",
+          "T0016",
+          "T0017"
+        ]
       }
     },
     "truth": {

@@ -2,8 +2,8 @@
 
 CMPT 983 (Fintech and AI) final project, group Wow.
 
-An LLM plays an L1 AML investigator. For each alert it sees one account's transactions and a KYC profile,
-judges seven red flags and decides to **close** the alert or **escalate** it to L2. We ask three questions:
+An LLM plays an L1 AML investigator. For each alert it sees one account's transactions and a short customer
+profile, judges five red flags and decides to **close** the alert or **escalate** it to L2. We ask three questions:
 
 1. **Evaluation:** how well do current LLMs do this with instructions only (V0)?
 2. **Harness:** without changing the model, how much does a harness around it (V1–V3) improve the result?
@@ -15,59 +15,85 @@ customer data.
 
 ## Status (December 3)
 
-- 20 development cases (D001–D020) and **100 test cases (E001–E100)** built from IBM HI-Small.
-- V0–V3 harness, checks, storage and metrics working.
-- Pilot on 6 development cases × 5 runs with **GPT-6 Luna** (OpenAI API) and **Qwen 2.5 7B** (run locally with Ollama).
-- December 3: the explanation rule was fixed (prompt **p3**) and V1 now also checks the decision rules (harness **h2**). **Prompt and harness are frozen** for the test runs.
-- December 3: the main model is **Qwen 2.5 7B** (it replaces the first-generation Qwen-7B).
-- Next: run the models on the test cases; ICL, RAG and fine-tuning (see Next steps).
+- **Round 1 (prompt p3)** is finished on 100 test cases from IBM HI-Small. It showed that two of our red flags
+  pointed the wrong way and that a simple data signal (one-off counterparties) separates the classes far
+  better than either LLM. See "Round 1 results".
+- **Round 2 (prompt p4)** uses revised red flags (RF1, RF5, RF6 dropped; RF8 added) and a **new test set of
+  100 cases from IBM HI-Medium**, which no one has looked at. Prompt p4 and harness h2 are **frozen**.
+- All earlier cases (HI-Small, D001–D020 and E001–E100) are now development data.
+- Next: run the baseline and harness on the new test set (Qwen 2.5 7B, GPT-6 Luna); ICL, RAG and fine-tuning
+  on the same set (see Next steps).
 
 ## Folders
 
 | Folder | Contents |
 |---|---|
-| `harness/` | V0–V3, checks, storage, metrics, case viewer; `cases_dev.json` = the 20 development cases; `cases_test.json` = the 100 test cases |
-| `results/` | Our November pilot reports (prompt p2: `<model>_report.md`, `<model>_decisions.csv`; `ollama7b` there = Qwen 2.5 7B, now called `qwen2.5-7b`). New runs write to `harness/results/` instead |
+| `harness/` | V0–V3, checks, storage, metrics, case viewer, and the case files (see Data) |
+| `harness/results/` | Reports (`<model>_<prompt><harness>_<dev\|test\|test2>_report.md`) and per-case decisions |
+| `results/` | Our November pilot reports (prompt p2; `ollama7b` there = Qwen 2.5 7B, now called `qwen2.5-7b`) |
 
 ## Data
 
-Source: IBM AML dataset, HI-Small (Altman et al., 2023): 5,078,344 transactions, 5,177 labelled laundering,
-370 laundering attempts in the Patterns file.
+Source: IBM AML dataset (Altman et al., 2023). **HI-Small**: 5,078,344 transactions, 5,177 labelled
+laundering, 370 laundering attempts in the Patterns file. **HI-Medium**: about 30 million transactions,
+generated the same way, with different accounts.
+
+| File | Cases | Source | Use from round 2 on |
+|---|---|---|---|
+| `cases_dev.json` | D001–D020: 10 laundering, 10 normal | HI-Small | Development |
+| `cases_dev2.json` | E001–E100: 50 laundering, 50 normal | HI-Small | **Development** (round 1's test set, then called `cases_test.json`; p4 was designed after seeing its results) |
+| `cases_test2.json` | M001–M100: 50 laundering (17 fan-in, 17 fan-out, 16 gather-scatter), 50 normal | **HI-Medium** | **Test set for round 2. Use it only for the final run.** |
+
+**Use the test set only for the final evaluation.** Choose prompts, ICL examples, RAG pools and training
+settings on D001–D020, E001–E100 or your own training data, never on M001–M100. Training data built from
+HI-Medium must leave out the accounts listed in `test2_manifest.json`.
 
 How the cases were built (the case-building code is not in this repo):
 
 | Step | Rule |
 |---|---|
-| Period | The same for every case: 2022-09-01 to 2022-09-20 (all of HI-Small). Alert time = end of the period |
+| Period | The same for every case: 2022-09-01 to 2022-09-20. Alert time = end of the period |
 | Laundering cases | FAN-IN, FAN-OUT and GATHER-SCATTER attempts only; no Bitcoin; at least 3 counterparties; at least 10,000 USD; every transaction inside the period; centre account used once |
-| False positives | Accounts with no laundering transaction at all that still trigger an alert rule, matched in length to the laundering cases |
+| False positives | Accounts with no laundering transaction at all that still trigger an alert rule, matched one-to-one in length to the laundering cases |
 | Size | All of the account's transactions in the period, nothing cut; accounts with more than 150 are not used |
 | Amounts | Converted to USD with fixed rates found in the data's own cross-currency transactions; original amount kept |
-| KYC | Entity type from the accounts file; industry, opening date, expected volumes and notes drawn by one rule for every case, so the profile says nothing about the label |
+| Profile | Entity type from the accounts file and an industry drawn by one rule for every case. Expected volumes and the opening date are also drawn at random; from p4 on they are not shown to the model |
 | Labels (hidden from the model) | Laundering if any transaction is labelled laundering; key transactions = the labelled ones; typology from the Patterns file |
-| Development set | 20 cases: 10 laundering (3 fan-in, 3 fan-out, 4 gather-scatter), 10 false positives |
-| Test set | 100 cases: 50 laundering (17 fan-in, 17 fan-out, 16 gather-scatter), 50 false positives; no account shared with the development set; both classes have the same number of transactions per case (4 to 144, median 28) |
 
-**Use the test set only for the final evaluation.** Choose prompts, ICL examples and training settings on the
-development cases or the training data.
+Both classes have the same number of transactions per case (test2: 8 to 143, median 45), so the length says
+nothing about the label.
 
 Alert rules: **R1** fan-in (≥ 3 senders, ≥ 10,000 USD), **R2** fan-out (≥ 3 receivers, ≥ 10,000 USD),
 **R3** rapid movement (≥ 80% of ≥ 10,000 USD inflow sent out within 48 hours).
 
-## Red flags and rules
+## Red flags and rules (prompt p4)
 
-The program decides whether a red flag is **present**; the model decides whether it is **explained**, by the
-customer's profile or by the normal business of its industry (prompt p3).
+The program decides whether a red flag is **present**; the model decides whether it is **explained** by the
+customer's profile or the normal business of its industry.
 
-| ID | Red flag | Program criterion |
+| ID | Red flag | Program criterion | Laundering / normal (test2) |
+|---|---|---|---|
+| RF2 | Many counterparties | R1 or R2 fired | 50 / 50 (every alert) |
+| RF3 | Funds moved out quickly | R3 fired | 21 / 7 |
+| RF4 | Amounts just below 10,000 USD | At least 2 transactions of 9,000–9,999 USD | 16 / 5 |
+| RF7 | Funds return | A counterparty both sends to and receives from the account | 8 / 2 |
+| **RF8** | **No established business relationships** | **At least 70% of the counterparties appear only once in the period** | **39 / 3** |
+
+Dropped after round 1 (p3 used RF1–RF7):
+
+| ID | Red flag | Why it was dropped |
 |---|---|---|
-| RF1 | Inconsistent with profile | Inflow or outflow above the KYC expected monthly amount |
-| RF2 | Many counterparties | R1 or R2 fired |
-| RF3 | Funds moved out quickly | R3 fired |
-| RF4 | Amounts just below 10,000 USD | At least 2 transactions of 9,000–9,999 USD |
-| RF5 | Many round amounts | At least 3, and at least a third, are multiples of 500 |
-| RF6 | New account, high activity | Opened < 90 days before the alert, ≥ 10,000 USD in and out |
-| RF7 | Funds return | A counterparty both sends to and receives from the account |
+| RF1 | Inconsistent with profile | The expected volumes are drawn at random; RF1 was more common in normal cases (HI-Small test: 14 laundering vs 24 normal) |
+| RF5 | Many round amounts | Never present in this data |
+| RF6 | New account | The opening date is drawn at random |
+
+RF8 follows FINTRAC's indicator "transactions with no apparent business relationship". Its threshold (0.70)
+was chosen on the development cases from HI-Small. It separates the classes in both data sets:
+9/10 vs 1/10 (D cases), 41/50 vs 7/50 (E cases), 39/50 vs 3/50 (M cases, HI-Medium).
+
+How a red flag is explained (p4): an ordinary business deals with the same customers and suppliers again and
+again, so RF2 and RF3 are explained when most counterparties appear several times; they are not explained when
+most counterparties appear only once (RF8).
 
 | Rule | Meaning |
 |---|---|
@@ -75,18 +101,20 @@ customer's profile or by the normal business of its industry (prompt p3).
 | P2 | A closed case must be rated low risk |
 | P3 | An escalated case needs a red flag with evidence (recorded only) |
 | P4 | Close only if every red flag present is explained |
-| C1–C3 | All 7 red flags answered; present flags cite evidence; typology agrees with the decision |
+| C1–C3 | All 5 red flags answered; present flags cite evidence; typology agrees with the decision |
 
-Red flags follow FINTRAC's ML/TF indicators; all thresholds are our drafts.
+All thresholds are our drafts.
 
 ## Versions
 
 | Version | Harness | Calls the model |
 |---|---|---|
 | V0 | Instructions only (red flags, rules, output format). Decision = run 1; an invalid answer counts as wrong | Yes, 5 runs per case |
-| V1 | Adds program-computed statistics to the input; checks format, cited IDs, red-flag facts, C1–C3, and whether the decision follows the model's own red flags (P1, P2, P4); a failed answer is sent back up to 2 times, then escalated | Yes, 5 runs per case |
+| V1 | Adds program-computed statistics to the input (totals, counterparties and how many appear once, amounts just below 10,000 USD); checks format, cited IDs, red-flag facts, C1–C3, and whether the decision follows the model's own red flags (P1, P2, P4); a failed answer is sent back up to 2 times, then escalated | Yes, 5 runs per case |
 | V2 | Strict voting over V1's 5 runs: close only if all 5 close | No |
-| V3 | V2, then a close becomes escalate if any run breaks P1, P2 or P4 (a final safety net; since h2 it rarely fires) | No |
+| V3 | V2, then a close becomes escalate if any run breaks P1, P2 or P4 (a final safety net) | No |
+
+`report.py` also gives **Rules only**, a reference with no model: escalate if any red flag other than RF2 is present.
 
 ## Metrics
 
@@ -101,24 +129,26 @@ Red flags follow FINTRAC's ML/TF indicators; all thresholds are our drafts.
 | 7 | Evidence fabrication rate | Answers citing a transaction ID that is not in the case ÷ valid answers | All runs |
 | 8 | Key-transaction recall | Laundering transactions cited ÷ all laundering transactions in the case | All runs, laundering cases |
 | 9 | Key-transaction precision | Cited transactions that are laundering ÷ all cited transactions | All runs, laundering cases |
-| 10 | pass^5 | Cases where all 5 runs decide correctly ÷ all cases | Cases with 5 runs |
+| 10 | pass^5 | Cases where all 5 runs decide correctly ÷ all cases (Yao et al., 2024) | Cases with 5 runs |
 | 11 | fail^5 | Cases where all 5 runs decide wrongly ÷ all cases | Cases with 5 runs |
 | 12 | Typology accuracy | Valid answers whose typology matches the IBM pattern ÷ valid answers | All runs, laundering cases |
 | 13 | Rule compliance rate | Answers that break none of P1, P2, P4 and C1–C3 ÷ valid answers | All runs |
 
-Every rate has a 95% Wilson interval. For metrics 3–6 the positive class is laundering (escalate).
-The false-negative and false-positive rates are the core metrics: in AML a missed laundering case costs
-much more than an extra L2 review, and F1 weighs the two errors equally. Precision is measured on a 1:1
-sample, so it is higher than it would be in a real alert queue, where most alerts are false positives.
+Decision metrics use run 1 of each case, because a bank asks the model once per alert. Every rate has a 95%
+Wilson interval. For metrics 3–6 the positive class is laundering (escalate). The false-negative and
+false-positive rates are the core metrics: in AML a missed laundering case costs much more than an extra L2
+review, and F1 weighs the two errors equally. Precision is measured on a 1:1 sample, so it is higher than it
+would be in a real alert queue, where most alerts are false positives.
 
 ## Experiment plan
 
 A bank can improve an LLM for AML investigation in four ways. Each is compared with the same baseline, on the
-same cases and with the same metrics (paired McNemar tests).
+same cases (`cases_test2.json`) and with the same metrics (paired McNemar tests).
 
 **Main model: Qwen 2.5 7B (Instruct).** It is open, so all four methods can be run on it (fine-tuning needs
-open weights); it is small enough to run on a Mac; and it is the model we tested on the development cases.
-Every method runs through the same program and the same Ollama model, so all of them share one baseline.
+open weights); it is small enough to run on a Mac. Every method runs through the same program and the same
+Ollama model, so all of them share one baseline. **GPT-6 Luna** (OpenAI API) is a strong closed model for
+reference; it cannot be fine-tuned.
 
 **All Qwen models run through Ollama, including the fine-tuned one.** Do not run them through Hugging Face
 or another backend: a different backend changes the precision and the outputs, and the results would no
@@ -126,70 +156,77 @@ longer be comparable with the baseline.
 
 | # | Method | Compared with the baseline to show | Status |
 |---|---|---|---|
-| 0 | **Baseline:** instructions only (V0) | — | Frozen; test runs next |
-| 1 | **+ Harness** | What the harness adds without changing the model: V1 (statistics, checks with retry), V2 (strict voting), V3 (rule enforcement) | Frozen; test runs next |
+| 0 | **Baseline:** instructions only (V0) | — | Frozen (p4); test runs next |
+| 1 | **+ Harness** | What the harness adds without changing the model: V1, V2, V3 | Frozen (h2); test runs next |
 | 2 | **+ ICL** | What two fixed examples add (one laundering, one normal, with correct answers) | Required |
 | 3 | **+ RAG** | Whether examples chosen for each case (the two most similar labelled cases) beat fixed examples | Required |
 | 4 | **AML fine-tuning (Qwen 2.5 7B)** | What training adds: a LoRA on Qwen 2.5 7B trained on 200–300 cases | Required |
 | 5 | **Best combination:** best of 2–4 + Harness | Whether improving the model and the harness add up; needs only a new V1 run | Optional |
 
-## Development results (6 cases × 5 runs; far too few for conclusions)
+The 120 labelled HI-Small cases (D001–D020, E001–E100) may be used as ICL examples, as the RAG pool and as
+training data.
 
-Qwen 2.5 7B on D003, D005, D007, D012, D013, D018 (3 laundering, 3 normal), with each prompt and harness version:
+## Round 1 results (prompt p3, 100 test cases from HI-Small, now `cases_dev2.json`)
 
-| | p2 (November) | p3 | p3 + h2 (frozen) |
-|---|---|---|---|
-| Missed laundering, V0 / V1 / V2 / V3 | 1/3, 2/3, 0/3, 0/3 | 0/3, 1/3, 0/3, 0/3 | 0/3, 1/3, 0/3, 0/3 |
-| False positives, V0 / V1 / V2 / V3 | 3/3, 2/3, 2/3, 3/3 | 3/3, 1/3, 2/3, 3/3 | 3/3, 3/3, 3/3, 3/3 |
-| Final answers passing all checks, V0 → V1 | 13% → 57% | 10% → 67% | 20% → 53% |
-| Rule compliance, V1 | — | 30% | 70% |
-| Key-transaction recall, V1 | 0.72 | 0.80 | 0.95 |
-| Typology accuracy, V1 | — | 47% | 87% |
+Decisions on run 1 of each case:
 
-GPT-6 Luna (p2 only): all answers passed the checks in V0 and V1; key-transaction recall 1.00; 3/3 false
-positives in every version.
+| | False negatives | False positives | F1 | Accuracy |
+|---|---|---|---|---|
+| Rules only (RF1–RF7 except RF2) | 36% | 58% | 0.58 | 53% |
+| Qwen 2.5 7B, V0 | 6% | 86% | 0.67 | 54% |
+| GPT-6 Luna, V0 | 36% | 80% | 0.52 | 42% |
+| GPT-6 Luna, V1 | 30% | 86% | 0.55 | 42% |
+| GPT-6 Luna, V2 = V3 | 20% | 100% | 0.57 | 40% |
+| One-feature rule: escalate if > 71% of counterparties appear once (threshold set on D cases) | 20% | 14% | 0.82 | 83% |
 
-What we see so far:
+What we learned:
 
-1. **The harness makes answers reliable.** With h2, rule compliance rose from 30% to 70%, key-transaction
-   recall to 0.95 and typology accuracy to 87%, and every decision follows the model's own red flags.
-2. **The harness cannot make the model judge better.** In p3, Qwen closed some normal cases while writing
-   that RF2 was not explained. Once h2 made it follow its own analysis, it escalated every normal case.
-   The model cannot tell ordinary business with many counterparties from layering.
-3. **So the model itself must improve.** That is the job of ICL, RAG and fine-tuning: lower the
-   false-positive rate without raising the false-negative rate.
+1. **Qwen escalates almost everything** (90 of 100 cases). Its decisions are no better than chance
+   (precision 52% on a 50% sample).
+2. **Luna's process is perfect but its judgment is not.** With the harness, 100% of its answers pass the
+   checks, follow every rule and cite no invented transaction, yet its accuracy stays at 40–42%, below
+   chance. On cases where RF2 is the only red flag it was right on only 12 of 39.
+3. **Our own guidance misled the strong model.** p3 described "many counterparties, the customer's usual
+   payment format" as ordinary trade. In this data that is exactly what laundering accounts look like: many
+   one-off counterparties, large amounts, a single payment format. Luna followed the guidance and closed them.
+4. **The signal is in the data.** Laundering accounts have mostly one-off counterparties (median 87% vs 25% in
+   normal accounts; 1.5 vs 7.3 transactions per counterparty). A one-feature rule with a threshold set on 20
+   development cases reaches 83% accuracy. This rule was found after looking at round 1, so it is a
+   development finding; round 2 tests it on new data.
+5. **Red flags that trigger an alert do not separate alerted cases.** RF2 is present in every alert by
+   design, and RF1 pointed the wrong way. Round 2 drops them from the decision and adds RF8.
+
+Development history (Qwen 2.5 7B, 6 D cases × 5 runs): fixing the explanation rule (p3) let the model close
+some normal cases, and checking the decision rules in V1 (h2) raised rule compliance from 30% to 70%,
+key-transaction recall to 0.95 and typology accuracy to 87%.
 
 ## Next steps
 
 | # | Task | Depends on | Output | Status |
 |---|---|---|---|---|
-| 1 | Fix the explanation rule (P4): a red flag may be explained by the normal business of the industry as well as the KYC profile; prompt version p3 | — | New system message | Done (Dec 3) |
-| 2 | Re-run the development cases; V1 also checks P1, P2, P4 (harness h2); freeze prompt and harness | 1 | Development results | Done (Dec 3), Qwen 2.5 7B on 6 cases |
-| 3 | Build the 100 test cases (50 laundering, 50 false positives) from HI-Small | 2 | `cases_test.json` | Done (Dec 3) |
-| 4 | **Run baseline and harness (V0–V3) on the test cases**, locally on a Mac: Qwen 2.5 7B and Qwen 2.5 14B (Ollama), GPT-6 Luna (API) | 3 | `<model>_p3h2_test_report.md` per model | Next |
-| 5 | Build 200–300 training cases (IBM HI-Medium or AI-generated), with correct answers, no account shared with the test set | 1 | `cases_train.json`, `train.jsonl` | Next |
-| 6 | Fine-tuning on Qwen 2.5 7B: train a LoRA on the training cases, load it into Ollama as `qwen2.5-7b-aml` (see below), run it on the test cases | 5 | Fine-tuned model results | |
-| 7 | ICL on Qwen 2.5 7B (`qwen2.5-7b`): add two fixed examples (one laundering, one normal) to every case; run on the test cases | 4 | ICL results | |
-| 8 | RAG on Qwen 2.5 7B (`qwen2.5-7b`): build a pool of labelled cases outside the test set; for each case, add the two most similar cases; run on the test cases | 4 | RAG results | |
-| 9 | Optional: best model-side method + harness | 6–8 | Combined results | |
-| 10 | Compare all methods with the baseline; prepare the presentation (December 7) | 4–8 | Slides | |
+| 1 | Fix the explanation rule (p3); V1 checks P1, P2, P4 (h2) | — | Prompt p3, harness h2 | Done (Dec 3) |
+| 2 | Round 1: 100 test cases from HI-Small; Qwen 2.5 7B (V0) and GPT-6 Luna (V0–V3) | 1 | Round 1 results | Done (Dec 3) |
+| 3 | Revise the red flags (p4: drop RF1, RF5, RF6; add RF8); build 100 new test cases from HI-Medium | 2 | Prompt p4, `cases_test2.json` | Done (Dec 3) |
+| 4 | **Run baseline and harness (V0–V3) on `cases_test2.json`**: Qwen 2.5 7B (Ollama) and GPT-6 Luna (API); Qwen 2.5 14B if time allows | 3 | `<model>_p4h2_test2_report.md` | Next (Tracy) |
+| 5 | Build 200–300 training cases (HI-Small cases, HI-Medium without the accounts in `test2_manifest.json`, or AI-generated), with correct answers | 3 | `cases_train.json`, `train.jsonl` | Next (Kerla) |
+| 6 | Fine-tuning on Qwen 2.5 7B: train a LoRA, load it into Ollama as `qwen2.5-7b-aml` (see below), run it on `cases_test2.json` | 5 | Fine-tuned model results | Kerla |
+| 7 | ICL on `qwen2.5-7b`: two fixed examples (one laundering, one normal) from the HI-Small cases; run on `cases_test2.json` | 3 | ICL results | Gloria |
+| 8 | RAG on `qwen2.5-7b`: for each case, add the two most similar labelled HI-Small cases; run on `cases_test2.json` | 3 | RAG results | Gloria |
+| 9 | Optional: best model-side method + harness | 6–8 | Combined results | Gloria, Kerla |
+| 10 | Compare all methods with the baseline; prepare the presentation (December 7) | 4–8 | Slides | All |
 
-Steps 4 and 5 can run at the same time. The prompt and the harness must not change from now on.
+The prompt (p4) and the harness (h2) must not change from now on.
 
 ## Known issues
 
-- **Fixed in p3:** P4 let a case close only if each red flag was explained by the KYC profile, but the
-  profile has nothing that can explain many counterparties (RF2), so a model that followed the rules could
-  never close.
-- **False-positive floor in the test set:** 5 normal test cases have RF4 or RF7 (E005, E020, E044, E085,
-  E087). P1 forbids closing them, so a model that follows the rules has a false-positive rate of at least 10%.
-- **In the test set RF1 is more common in normal cases (24) than in laundering cases (14)**, so it does not
-  separate the two; RF3 does (24 vs 7).
-- With h2, 2 of 30 V1 answers cited a transaction ID that does not exist, possibly while trying to pass a retry.
+- **False-positive floor in test2:** 7 normal cases have RF4 or RF7. P1 forbids closing them, so a model that
+  follows the rules has a false-positive rate of at least 14%.
+- Some differences between the classes come from how IBM generated the data (laundering accounts use only ACH
+  and several currencies). We did not turn these into red flags; a fine-tuned model may still learn them.
+- HI-Medium's normal activity runs to 2022-09-16 and HI-Small's to 2022-09-10, so M cases are longer than
+  E cases (median 45 vs 28 transactions).
 - V1's retry message names the red flag that is wrong, so part of V1's gain comes from the program's facts.
-- pass^5 and fail^5 should be split by class; rule compliance should also be reported for closes only.
 - RF4 can fire only because of the USD conversion (for example, euro amounts of 7,700–8,300).
-- HI-Small's normal activity stops on 2022-09-10; later transactions are mostly laundering.
 
 ## Run
 
@@ -205,21 +242,30 @@ python run.py --model qwen2.5-7b --version V0 --ids D003,D005,D007,D012,D013,D01
 python run.py --model qwen2.5-7b --version V1 --ids D003,D005,D007,D012,D013,D018
 python report.py --model qwen2.5-7b --ids D003,D005,D007,D012,D013,D018
 python show.py --model qwen2.5-7b --id D005                          # one case: facts next to every answer
+python run.py --model qwen2.5-7b --version V0 --cases cases_dev2.json --runs 1   # the 100 E cases, also development
 
-# 2. Test cases: only once the method is final; the numbers we report
-python run.py --model qwen2.5-7b --version V0 --cases cases_test.json
-python run.py --model qwen2.5-7b --version V1 --cases cases_test.json
-python report.py --model qwen2.5-7b --cases cases_test.json
-python show.py --model qwen2.5-7b --id E001 --cases cases_test.json
+# 2. Test cases (round 2): only once the method is final; the numbers we report
+python run.py --model qwen2.5-7b --version V0 --cases cases_test2.json
+python run.py --model qwen2.5-7b --version V1 --cases cases_test2.json
+python report.py --model qwen2.5-7b --cases cases_test2.json
+python show.py --model qwen2.5-7b --id M001 --cases cases_test2.json
 ```
 
-Qwen 2.5 7B (`qwen2.5-7b`) is the main model: the baseline for ICL and RAG. Fine-tuning runs `qwen2.5-7b-aml` with the same commands. For another model, change `--model`
-(names in the table below). Luna also needs `export OPENAI_API_KEY=...` in the terminal first; never put the
-key in code.
+Qwen 2.5 7B (`qwen2.5-7b`) is the main model: the baseline for ICL and RAG. Fine-tuning runs `qwen2.5-7b-aml`
+with the same commands. For another model, change `--model` (names in the table below). Luna also needs
+`export OPENAI_API_KEY=...` in the terminal first; never put the key in code.
 
-`--cases` defaults to `cases_dev.json`. Development and test runs of the same model share one results
-database, but `report.py` reads only the cases in the file given by `--cases` and names its output after
-it (`qwen2.5-7b_p3h2_dev_report.md`, `qwen2.5-7b_p3h2_test_report.md`), so the two do not mix.
+**If time is short, run once first and fill in later.** The decision metrics use only run 1, so
+`--runs 1` gives FNR, FPR, F1 and the McNemar tests in a fifth of the time. Running the same command later with
+`--runs 5` adds runs 2–5 (for pass^5 and V2/V3) and skips what is already done. On a Mac with an Apple chip,
+Qwen 2.5 7B takes about 10–20 seconds per call.
+
+`--cases` defaults to `cases_dev.json`. All runs of one model share one results database, but `report.py`
+reads only the cases in the file given by `--cases` and names its output after it
+(`qwen2.5-7b_p4h2_dev_report.md`, `qwen2.5-7b_p4h2_test2_report.md`), so they do not mix.
+
+Every case file needs the RF8 facts. The files in this repo already have them; for a new case file run
+`python add_rf8.py <file>` once.
 
 | Model name | Model | Where it runs |
 |---|---|---|
@@ -227,6 +273,8 @@ it (`qwen2.5-7b_p3h2_dev_report.md`, `qwen2.5-7b_p3h2_test_report.md`), so the t
 | `qwen2.5-7b-aml` | Qwen 2.5 7B Instruct + our AML LoRA | Ollama, after the LoRA is loaded (see below) |
 | `qwen2.5-14b` | Qwen 2.5 14B | Ollama on a Mac (`ollama pull qwen2.5:14b`) |
 | `gpt-6-luna` | GPT-6 Luna (reasoning model; no temperature; reasoning effort low) | OpenAI API |
+
+FinGPT has no LoRA for Qwen 2.5 (its only Qwen LoRA is on the first-generation Qwen-7B), so we did not include it.
 
 **Loading the fine-tuned LoRA into Ollama.** Train the LoRA on `Qwen/Qwen2.5-7B-Instruct`, preferably without
 4-bit quantization (plain LoRA rather than QLoRA). Ollama cannot read a Qwen LoRA in Safetensors format
@@ -241,6 +289,7 @@ ollama create qwen2.5-7b-aml -f Modelfile
 The base in `FROM` must be the same model the LoRA was trained on (Qwen 2.5 7B Instruct).
 
 Settings are in `harness/config.py`: 5 runs, 2 retries, temperature 0.7 where the model accepts it.
-Every answer is saved to `harness/results/<model>_<prompt><harness>.db` (for example `luna_p3h2.db`) at once,
-so a stopped run continues where it left off; the report and decisions files are written to the same folder.
-`PROMPT_VERSION` (p3) and `HARNESS_VERSION` (h2) are frozen; changing either starts a new results file.
+Every answer is saved to `harness/results/<model>_<prompt><harness>.db` (for example `qwen2.5-7b_p4h2.db`) at
+once, so a stopped run continues where it left off. `PROMPT_VERSION` (p4) and `HARNESS_VERSION` (h2) are
+frozen; changing either starts a new results file. Round 1 results are in the `_p3h2` files (reports named
+`_p3h2_test_report.md`, from before the file was renamed).

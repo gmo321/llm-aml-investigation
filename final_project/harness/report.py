@@ -83,7 +83,7 @@ def decide(case, v0, v1):
                     d["V3"] = "escalate"
                     break
     facts = case["redflag_facts"]
-    d["Rules only"] = "escalate" if any(facts[k]["present"] for k in facts if k != "RF2") else "close"
+    d["Rules only"] = "escalate" if any(facts[k]["present"] for k in config.RED_FLAGS if k != "RF2") else "close"
     return d
 
 
@@ -172,6 +172,9 @@ def main():
     args = ap.parse_args()
 
     cases = json.load(open(args.cases))
+    missing = sorted({k for c in cases for k in config.RED_FLAGS if k not in c["redflag_facts"]})
+    if missing:
+        raise SystemExit(f"{args.cases} has no facts for {', '.join(missing)}; run: python add_rf8.py {args.cases}")
     if args.ids:
         cases = [c for c in cases if c["case_id"] in args.ids.split(",")]
     conn = store.connect(args.model)
@@ -208,7 +211,7 @@ def main():
         bb, cc, p = mcnemar(x, y)
         out.append(f"| {a} vs {b} | {bb} | {cc} | {p:.3f} |")
 
-    hard = [c for c in cases if not any(v["present"] for k, v in c["redflag_facts"].items() if k != "RF2")]
+    hard = [c for c in cases if not any(c["redflag_facts"][k]["present"] for k in config.RED_FLAGS if k != "RF2")]
     out += ["", f"## Hard cases: only RF2 present ({len(hard)} cases)", "",
             "| Metric | " + " | ".join(versions) + " |", "|---|" + "---|" * len(versions)]
     hm = {v: decision_metrics(hard, decisions, v) for v in versions}

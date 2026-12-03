@@ -1,6 +1,10 @@
 """Turns a case into the two messages the model receives.
 
 V0: system message + case (alert, KYC, transactions).
+p4: RF1 (KYC expected volumes), RF5 (round amounts, never present in this data) and RF6 (new
+account; the opening date is drawn at random) are dropped, and RF8 (one-off counterparties) is
+added. The KYC expected volumes and the opening date are no longer shown, because in this data
+they are drawn at random.
 V1: the same, plus the program-computed statistics at the end of the user message.
 redflag_facts and truth are never put into a message.
 """
@@ -9,34 +13,29 @@ SYSTEM = """You are an L1 AML investigator at a Canadian bank. Review the alert 
 whether to close it (the activity is explained) or escalate it (send it to an L2 investigator).
 
 Red flags (answer each one):
-RF1 Activity inconsistent with the customer's profile: total inflow or outflow in the period
-    is above the expected monthly amount.
 RF2 Many counterparties: at least 3 distinct senders, or at least 3 distinct receivers,
     and at least 10,000 USD in the period.
 RF3 Funds moved out soon after they arrive: within 48 hours of an inflow, at least 10,000 USD
     comes in and at least 80% of it goes out.
 RF4 Amounts just below 10,000 USD: at least 2 transactions between 9,000 and 9,999 USD.
-RF5 Many round amounts: at least 3 transactions, and at least a third of all transactions,
-    are multiples of 500.
-RF6 New account with high activity: opened less than 90 days before the alert, and at least
-    10,000 USD in and out in the period.
 RF7 Funds return to where they came from: a counterparty both sends money to and receives
     money from the account in the period.
+RF8 No established business relationships: at least 70% of the account's counterparties appear
+    only once in the period.
 For each red flag, say whether it is present, cite the transaction IDs that show it,
 and, if it is present, say whether it is explained.
 
 When is a red flag explained?
 A red flag is explained when the customer's profile or the normal business of its industry
 accounts for it. A red flag alone is not proof of laundering; many alerts are false positives.
-- RF1 is explained when the excess over the expected amount is small or comes from regular
-  business activity, not from a few unusual transactions.
-- RF2 and RF3 are explained when the counterparties and the flow of money look like ordinary
-  trade for this industry: for example, a wholesaler paying several suppliers, or a business
-  receiving payments from several customers, with varied amounts and the customer's usual
-  payment formats.
-- RF2 and RF3 are not explained when the transactions look like layering: many counterparties
-  appear in a short burst, amounts are similar to each other, money passes straight through
-  the account, or the pattern has no clear business purpose.
+- An ordinary business deals with the same customers and suppliers again and again. So RF2 and
+  RF3 are explained when most counterparties appear several times in the period, as in a
+  regular trading relationship.
+- RF2 and RF3 are not explained when most counterparties appear only once (RF8), especially
+  when the amounts are large: money passes through many unrelated parties with no lasting
+  business relationship.
+- RF8 is explained only if the profile gives a clear reason why this business has many
+  one-time counterparties.
 
 Rules:
 - Do not close a case if RF4 or RF7 is present.
@@ -49,7 +48,7 @@ Return only one JSON object, with no other text. Use exactly these keys at the t
 - "decision": "close" or "escalate"
 - "risk_level": "low", "medium" or "high"
 - "typology": "fan_in", "fan_out", "gather_scatter", "other" or "none" ("none" for a closed case)
-- "red_flags": a list with one entry for each of RF1 to RF7, each with
+- "red_flags": a list with one entry for each of RF2, RF3, RF4, RF7 and RF8, each with
     "id", "present" (true or false),
     "evidence" (a list of tx_id values from the table, such as "T0003"; never account numbers; [] if not present),
     "explained" (true or false if present; null if not present)
@@ -57,9 +56,9 @@ Return only one JSON object, with no other text. Use exactly these keys at the t
 
 Shape of the answer (the values here are only placeholders):
 {"case_id": "X001", "decision": "escalate", "risk_level": "medium", "typology": "fan_in",
- "red_flags": [{"id": "RF1", "present": false, "evidence": [], "explained": null},
-               {"id": "RF2", "present": true, "evidence": ["T0002", "T0005"], "explained": false},
-               ... RF3 to RF7 in the same way],
+ "red_flags": [{"id": "RF2", "present": true, "evidence": ["T0002", "T0005"], "explained": false},
+               {"id": "RF3", "present": false, "evidence": [], "explained": null},
+               ... RF4, RF7 and RF8 in the same way],
  "reason": "..."}"""
 
 
@@ -82,9 +81,7 @@ def user_message(case, version):
     lines = [
         f"Case {case['case_id']}",
         f"Alert: {', '.join(a['triggered_rules'])} at {a['alert_time'].replace('T', ' ')}",
-        f"Customer: {k['entity_type']}, {k['industry']}, account opened {k['account_open_date']}",
-        f"          Expected monthly inflow {k['expected_monthly_inflow_usd']:,.0f} USD, "
-        f"outflow {k['expected_monthly_outflow_usd']:,.0f} USD",
+        f"Customer: {k['entity_type']}, {k['industry']}",
         f"          Notes: {k['notes']}",
         "",
         "Transactions in the period:",
@@ -98,7 +95,6 @@ def user_message(case, version):
     if version == "V1":
         st = case["stats"]
         near = ", ".join(st["tx_9000_to_9999_usd"]) or "none"
-        rnd = ", ".join(st.get("tx_round_amounts", [])) or "none"
         ratio = st["outflow_to_inflow_ratio"]
         lines += [
             "",
@@ -106,8 +102,9 @@ def user_message(case, version):
             f"Total inflow {st['total_inflow_usd']:,.2f} USD; total outflow {st['total_outflow_usd']:,.2f} USD; "
             f"outflow/inflow {ratio if ratio is not None else 'n/a'}",
             f"Distinct senders {st['distinct_senders']}; distinct receivers {st['distinct_receivers']}",
+            f"Counterparties {st['distinct_counterparties']}, of which {st['counterparties_seen_once']} appear only once; "
+            f"{st['tx_per_counterparty']} transactions per counterparty",
             f"Transactions between 9,000 and 9,999 USD: {near}",
-            f"Transactions that are multiples of 500: {rnd}",
         ]
     return "\n".join(lines)
 

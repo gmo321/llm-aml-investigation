@@ -59,6 +59,9 @@ def main():
     args = ap.parse_args()
 
     cases = json.load(open(args.cases))
+    missing = sorted({k for c in cases for k in config.RED_FLAGS if k not in c["redflag_facts"]})
+    if missing:
+        raise SystemExit(f"{args.cases} has no facts for {', '.join(missing)}; run: python add_rf8.py {args.cases}")
     if args.ids:
         cases = [c for c in cases if c["case_id"] in args.ids.split(",")]
     cases = cases[: args.limit]

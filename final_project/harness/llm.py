@@ -207,12 +207,12 @@ class MockModel:
         if r < 0.08 and not retry:
             return "Sure, here is my analysis: the account looks fine.", len(user) // 4, 20
         flags = []
-        for i in range(1, 8):
-            present = random.random() < (0.9 if i == 2 else 0.2)
+        for rid in config.RED_FLAGS:
+            present = random.random() < (0.9 if rid == "RF2" else 0.2)
             ev = random.sample(ids, min(3, len(ids))) if present else []
             if present and random.random() < 0.05 and not retry:
                 ev.append("T9999")
-            flags.append({"id": f"RF{i}", "present": present, "evidence": ev,
+            flags.append({"id": rid, "present": present, "evidence": ev,
                           "explained": (random.random() < 0.5) if present else None})
         decision = "close" if random.random() < 0.4 else "escalate"
         ans = {"case_id": case_id, "decision": decision,

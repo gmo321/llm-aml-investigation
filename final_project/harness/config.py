@@ -4,7 +4,7 @@ N_RUNS = 5              # runs per case and version
 MAX_RETRIES = 2         # V1 only: an answer that fails the checks is sent back at most twice
 TEMPERATURE = 0.7       # same for every model, so the 5 runs can differ
 MAX_NEW_TOKENS = 1200
-PROMPT_VERSION = "p3"   # frozen on December 3; changing it starts a new results file
+PROMPT_VERSION = "p4"   # December 3: RF1, RF5, RF6 dropped; RF8 (one-off counterparties) added
 HARNESS_VERSION = "h2"  # frozen on December 3 (h2: V1 also checks P1, P2, P4)
 
 RESULTS_DIR = "results"  # one SQLite file per model and version: results/<model>_<prompt><harness>.db
@@ -24,4 +24,4 @@ MODELS = {
 }
 
 TYPOLOGIES = ["fan_in", "fan_out", "gather_scatter", "other", "none"]
-RED_FLAGS = ["RF1", "RF2", "RF3", "RF4", "RF5", "RF6", "RF7"]
+RED_FLAGS = ["RF2", "RF3", "RF4", "RF7", "RF8"]   # p4; p3 used RF1-RF7

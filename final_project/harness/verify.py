@@ -108,7 +108,7 @@ def check_format(p):
         e.append(f'"typology" must be one of {", ".join(config.TYPOLOGIES)}.')
     flags = p.get("red_flags")
     if not isinstance(flags, list):
-        e.append('"red_flags" must be a list with one entry for each of RF1 to RF7.')
+        e.append(f'"red_flags" must be a list with one entry for each of {config.RED_FLAGS[0]} to {config.RED_FLAGS[-1]}.')
         return e
     seen = [f.get("id") for f in flags if isinstance(f, dict)]
     missing = [r for r in config.RED_FLAGS if r not in seen]
