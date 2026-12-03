@@ -9,7 +9,7 @@ Decisions
     V3  V2, then a close becomes escalate if any of the 5 runs breaks P1, P2 or P4.
     Rules only  no model: escalate if any red flag other than RF2 is present (program facts).
 
-Writes results/<model>_report.md and results/<model>_decisions.csv.
+Writes results/<model>_<prompt><harness>_<dev|test>_report.md and the matching _decisions.csv.
 """
 import argparse
 import csv
@@ -100,7 +100,13 @@ def decision_metrics(cases, decisions, version):
     N = [c for c in cases if c["truth"]["label"] != "laundering" and decisions[c["case_id"]][version]]
     fn = sum(1 for c in L if decisions[c["case_id"]][version] != "escalate")   # close or invalid
     fp = sum(1 for c in N if decisions[c["case_id"]][version] != "close")      # escalate or invalid
-    return {"False-negative rate": rate(fn, len(L)), "False-positive rate": rate(fp, len(N))}
+    tp, tn = len(L) - fn, len(N) - fp
+    f1 = 2 * tp / (2 * tp + fp + fn) if tp + fp + fn else None
+    return {"False-negative rate": rate(fn, len(L)), "False-positive rate": rate(fp, len(N)),
+            # common classification metrics; positive class = laundering (escalate)
+            "Precision": rate(tp, tp + fp), "Recall": rate(tp, len(L)),
+            "F1": f"{f1:.2f}" if f1 is not None else "n/a",
+            "Accuracy": rate(tp + tn, len(L) + len(N))}
 
 
 def run_metrics(cases, runs, version):
@@ -177,8 +183,10 @@ def main():
     out += ["## Decisions", "", "| Metric | " + " | ".join(versions) + " |",
             "|---|" + "---|" * len(versions)]
     dm = {v: decision_metrics(cases, decisions, v) for v in versions}
-    for m in ["False-negative rate", "False-positive rate"]:
+    for m in ["False-negative rate", "False-positive rate", "Precision", "Recall", "F1", "Accuracy"]:
         out.append(f"| {m} | " + " | ".join(dm[v][m] for v in versions) + " |")
+    out += ["", "Positive class = laundering (escalate). Precision is measured on a 1:1 sample, so it is "
+                "higher than it would be in a real alert queue, where most alerts are false positives."]
 
     forced = sum(1 for c in cases if (v1.get(c["case_id"], {}).get(1) or {}).get("errors"))
     forced_l = sum(1 for c in cases if c["truth"]["label"] == "laundering"
@@ -209,16 +217,18 @@ def main():
     out += ["", "Rates: count/total = rate [95% Wilson interval]. An invalid V0 answer counts as wrong."]
 
     text = "\n".join(out)
-    path = os.path.join(config.RESULTS_DIR, f"{args.model}_report.md")
+    split = os.path.basename(args.cases).replace("cases_", "").replace(".json", "")   # dev or test
+    stem = f"{store.name(args.model)}_{split}"
+    path = os.path.join(config.RESULTS_DIR, f"{stem}_report.md")
     open(path, "w").write(text)
-    with open(os.path.join(config.RESULTS_DIR, f"{args.model}_decisions.csv"), "w", newline="") as f:
+    with open(os.path.join(config.RESULTS_DIR, f"{stem}_decisions.csv"), "w", newline="") as f:
         w = csv.writer(f)
         w.writerow(["case_id", "label", "case_type", *versions])
         for c in cases:
             w.writerow([c["case_id"], c["truth"]["label"], c["truth"]["case_type"],
                         *[decisions[c["case_id"]][v] for v in versions]])
     print(text)
-    print(f"\nWrote {path} and results/{args.model}_decisions.csv")
+    print(f"\nWrote {path} and results/{stem}_decisions.csv")
 
 
 if __name__ == "__main__":

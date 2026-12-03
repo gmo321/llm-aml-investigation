@@ -8,6 +8,7 @@ import json
 import sqlite3
 
 import config
+import store
 import verify
 
 
@@ -32,7 +33,7 @@ def main():
     right = "escalate" if t["label"] == "laundering" else "close"
     print(f"Correct decision: {right}\n")
 
-    conn = sqlite3.connect(f"{config.RESULTS_DIR}/{a.model}.db")
+    conn = sqlite3.connect(f"{config.RESULTS_DIR}/{store.name(a.model)}.db")
     rows = conn.execute("SELECT version, run_no, attempt, raw_output, parsed_output, errors, is_final "
                         "FROM runs WHERE case_id=? ORDER BY version, run_no, attempt", (a.id,)).fetchall()
     for v, rn, att, raw, p, e, fin in rows:
@@ -58,6 +59,8 @@ def main():
             if key:
                 print(f"  key transactions cited: {len(cites & key)}/{len(key)}; "
                       f"cited that are not key: {len(cites - key)}")
+            if p.get("reason"):
+                print(f"  reason: {str(p.get('reason'))[:300]}")
             br = verify.rule_breaks(p, case)
             print(f"  rules broken: {', '.join(br) or 'none'}")
         if e:

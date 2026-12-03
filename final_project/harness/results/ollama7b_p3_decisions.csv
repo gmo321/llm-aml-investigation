@@ -1,0 +1,7 @@
+case_id,label,case_type,Rules only,V0,V1,V2,V3
+D003,laundering,true_positive,close,escalate,escalate,escalate,escalate
+D005,laundering,true_positive,escalate,escalate,escalate,escalate,escalate
+D007,not_laundering,false_positive,escalate,escalate,close,close,escalate
+D012,not_laundering,false_positive,close,escalate,close,escalate,escalate
+D013,laundering,true_positive,close,escalate,close,escalate,escalate
+D018,not_laundering,false_positive,close,escalate,escalate,escalate,escalate

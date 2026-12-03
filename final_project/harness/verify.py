@@ -3,6 +3,7 @@
 check(answer_text, case) -> (parsed or None, errors)
     errors is a list of short strings. They are recorded in every version; in V1 they are
     also sent back to the model. They name what is wrong, never the right answer.
+    They include the decision rules P1, P2 and P4, checked against the model's own red flags.
 rule_breaks(parsed, case) -> list of broken rules among P1-P4 and C1-C3
 """
 import json
@@ -161,7 +162,28 @@ def check(text, case):
         errors.append('An escalated case must have a typology other than "none" (C3).')
     if p.get("decision") == "close" and p.get("typology") not in (None, "none"):
         errors.append('A closed case must have typology "none" (C3).')
+    errors += decision_errors(p)
     return p, errors
+
+
+def decision_errors(p):
+    """The decision must follow the model's own red flag answers (P1, P2, P4).
+    The message names the conflict but does not say which way to fix it."""
+    if p.get("decision") != "close":
+        return []
+    e = []
+    flags = [f for f in p.get("red_flags") or [] if isinstance(f, dict)]
+    p1 = [f.get("id") for f in flags if f.get("id") in ("RF4", "RF7") and f.get("present") is True]
+    if p1:
+        e.append(f"You closed the case, but {', '.join(p1)} is marked present. "
+                 "A case with RF4 or RF7 present cannot be closed (P1).")
+    if p.get("risk_level") != "low":
+        e.append("You closed the case, but the risk level is not low. A closed case must be low risk (P2).")
+    p4 = [str(f.get("id")) for f in flags if f.get("present") is True and f.get("explained") is not True]
+    if p4:
+        e.append(f"You closed the case, but {', '.join(p4)} is marked present and not explained (P4). "
+                 "Either escalate the case, or, if the red flag is in fact explained, set \"explained\" to true.")
+    return e
 
 
 def rule_breaks(p, case):

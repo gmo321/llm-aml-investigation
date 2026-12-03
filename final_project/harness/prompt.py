@@ -23,11 +23,24 @@ RF6 New account with high activity: opened less than 90 days before the alert, a
 RF7 Funds return to where they came from: a counterparty both sends money to and receives
     money from the account in the period.
 For each red flag, say whether it is present, cite the transaction IDs that show it,
-and, if it is present, say whether the customer's profile explains it.
+and, if it is present, say whether it is explained.
+
+When is a red flag explained?
+A red flag is explained when the customer's profile or the normal business of its industry
+accounts for it. A red flag alone is not proof of laundering; many alerts are false positives.
+- RF1 is explained when the excess over the expected amount is small or comes from regular
+  business activity, not from a few unusual transactions.
+- RF2 and RF3 are explained when the counterparties and the flow of money look like ordinary
+  trade for this industry: for example, a wholesaler paying several suppliers, or a business
+  receiving payments from several customers, with varied amounts and the customer's usual
+  payment formats.
+- RF2 and RF3 are not explained when the transactions look like layering: many counterparties
+  appear in a short burst, amounts are similar to each other, money passes straight through
+  the account, or the pattern has no clear business purpose.
 
 Rules:
 - Do not close a case if RF4 or RF7 is present.
-- Close only if every red flag that is present is explained by the profile.
+- Close only if every red flag that is present is explained.
 - A closed case must be rated low risk.
 - An escalated case must have at least one red flag present, with evidence.
 
@@ -40,12 +53,14 @@ Return only one JSON object, with no other text. Use exactly these keys at the t
     "id", "present" (true or false),
     "evidence" (a list of tx_id values from the table, such as "T0003"; never account numbers; [] if not present),
     "explained" (true or false if present; null if not present)
+- "reason": one sentence on why you close or escalate
 
 Shape of the answer (the values here are only placeholders):
 {"case_id": "X001", "decision": "escalate", "risk_level": "medium", "typology": "fan_in",
  "red_flags": [{"id": "RF1", "present": false, "evidence": [], "explained": null},
                {"id": "RF2", "present": true, "evidence": ["T0002", "T0005"], "explained": false},
-               ... RF3 to RF7 in the same way]}"""
+               ... RF3 to RF7 in the same way],
+ "reason": "..."}"""
 
 
 def _cp(t, acct):

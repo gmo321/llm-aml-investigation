@@ -1,4 +1,4 @@
-"""SQLite storage: one database per model (results/<model>.db). Every answer is written as soon
+"""SQLite storage: one database per model and prompt version (results/<model>_<prompt><harness>.db). Every answer is written as soon
 as it returns, so a run can stop (Colab disconnect, Ctrl-C) and continue where it left off."""
 import json
 import os
@@ -18,9 +18,14 @@ CREATE TABLE IF NOT EXISTS runs (
 """
 
 
+def name(model):
+    """File stem for a model's results, e.g. ollama7b_p3h2. A new prompt or harness version starts a new file."""
+    return f"{model}_{config.PROMPT_VERSION}{getattr(config, 'HARNESS_VERSION', '')}"
+
+
 def connect(model):
     os.makedirs(config.RESULTS_DIR, exist_ok=True)
-    conn = sqlite3.connect(os.path.join(config.RESULTS_DIR, f"{model}.db"))
+    conn = sqlite3.connect(os.path.join(config.RESULTS_DIR, f"{name(model)}.db"))
     conn.executescript(SCHEMA)
     return conn
 
