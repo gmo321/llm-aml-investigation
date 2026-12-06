@@ -18,14 +18,17 @@ CREATE TABLE IF NOT EXISTS runs (
 """
 
 
-def name(model):
-    """File stem for a model's results, e.g. ollama7b_p3h2. A new prompt or harness version starts a new file."""
-    return f"{model}_{config.PROMPT_VERSION}{getattr(config, 'HARNESS_VERSION', '')}"
+def name(model, method="base"):
+    """File stem for a model's results, e.g. qwen2.5-7b_p4h2 (baseline) or qwen2.5-7b_p4h2_icl. A new prompt or harness version starts a new file."""
+    stem = f"{model}_{config.PROMPT_VERSION}{getattr(config, 'HARNESS_VERSION', '')}"
+    if method != "base":
+        stem += f"_{method}"
+    return stem
 
 
-def connect(model):
+def connect(model, method="base"):
     os.makedirs(config.RESULTS_DIR, exist_ok=True)
-    conn = sqlite3.connect(os.path.join(config.RESULTS_DIR, f"{name(model)}.db"))
+    conn = sqlite3.connect(os.path.join(config.RESULTS_DIR, f"{name(model, method)}.db"))
     conn.executescript(SCHEMA)
     return conn
 
