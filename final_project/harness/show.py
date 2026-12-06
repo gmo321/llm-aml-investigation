@@ -18,6 +18,7 @@ def main():
     ap.add_argument("--id", required=True)
     ap.add_argument("--cases", default="cases_dev.json")
     ap.add_argument("--raw", action="store_true")
+    ap.add_argument("--method", default="base", choices=["base", "icl"])
     a = ap.parse_args()
 
     case = next(c for c in json.load(open(a.cases)) if c["case_id"] == a.id)
@@ -33,7 +34,7 @@ def main():
     right = "escalate" if t["label"] == "laundering" else "close"
     print(f"Correct decision: {right}\n")
 
-    conn = sqlite3.connect(f"{config.RESULTS_DIR}/{store.name(a.model)}.db")
+    conn = sqlite3.connect(f"{config.RESULTS_DIR}/{store.name(a.model, a.method)}.db")
     rows = conn.execute("SELECT version, run_no, attempt, raw_output, parsed_output, errors, is_final "
                         "FROM runs WHERE case_id=? ORDER BY version, run_no, attempt", (a.id,)).fetchall()
     for v, rn, att, raw, p, e, fin in rows:

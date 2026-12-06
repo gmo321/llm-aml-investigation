@@ -169,6 +169,7 @@ def main():
     ap.add_argument("--model", required=True)
     ap.add_argument("--cases", default="cases_dev.json")
     ap.add_argument("--ids", help="only these cases, e.g. D005,D018")
+    ap.add_argument("--method", default="base", choices=["base", "icl"])
     args = ap.parse_args()
 
     cases = json.load(open(args.cases))
@@ -177,12 +178,12 @@ def main():
         raise SystemExit(f"{args.cases} has no facts for {', '.join(missing)}; run: python add_rf8.py {args.cases}")
     if args.ids:
         cases = [c for c in cases if c["case_id"] in args.ids.split(",")]
-    conn = store.connect(args.model)
+    conn = store.connect(args.model, args.method)
     v0, v1 = store.final_runs(conn, "V0"), store.final_runs(conn, "V1")
     decisions = {c["case_id"]: decide(c, v0, v1) for c in cases}
     versions = ["Rules only", "V0", "V1", "V2", "V3"]
 
-    out = [f"# Results: {args.model} on {os.path.basename(args.cases)} ({len(cases)} cases)", ""]
+    out = [f"# Results: {args.model} {args.method} on {os.path.basename(args.cases)} ({len(cases)} cases)", ""]
     out += ["## Decisions", "", "| Metric | " + " | ".join(versions) + " |",
             "|---|" + "---|" * len(versions)]
     dm = {v: decision_metrics(cases, decisions, v) for v in versions}
@@ -221,7 +222,7 @@ def main():
 
     text = "\n".join(out)
     split = os.path.basename(args.cases).replace("cases_", "").replace(".json", "")   # dev or test
-    stem = f"{store.name(args.model)}_{split}"
+    stem = f"{store.name(args.model, args.method)}_{split}"
     path = os.path.join(config.RESULTS_DIR, f"{stem}_report.md")
     open(path, "w").write(text)
     with open(os.path.join(config.RESULTS_DIR, f"{stem}_decisions.csv"), "w", newline="") as f:

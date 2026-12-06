@@ -233,6 +233,19 @@ The prompt (p4) and the harness (h2) must not change from now on.
 Install [Ollama](https://ollama.com) and pull the models first (`ollama pull qwen2.5:7b`, `ollama pull qwen2.5:14b`).
 Every Qwen model, including the fine-tuned one, must run through Ollama.
 
+**New Qwen runs use `qwen2.5-7b-16k`: Qwen 2.5 7B with an explicit 16,384-token context.** Ollama's default
+context can be as small as 4,096 tokens, and a longer prompt is cut without any error (our longest prompts are
+about 10,800 tokens, 13,600 with ICL examples). After pulling, create the variant once:
+
+```bash
+printf 'FROM qwen2.5:7b\nPARAMETER num_ctx 16384\n' > ~/Modelfile.qwen16k
+ollama create qwen2.5-7b-16k -f ~/Modelfile.qwen16k
+```
+
+Then use `--model qwen2.5-7b-16k`. To check: during a run, `ollama ps` should show CONTEXT 16384. The round-2
+baseline was run as `qwen2.5-7b` before this setting existed; its Ollama's default context was large enough
+(largest input 12,844 tokens, no prompt cut), so it stays the baseline.
+
 ```bash
 cd harness
 pip install -r ../requirements.txt
@@ -270,6 +283,7 @@ Every case file needs the RF8 facts. The files in this repo already have them; f
 | Model name | Model | Where it runs |
 |---|---|---|
 | `qwen2.5-7b` | **Qwen 2.5 7B Instruct (main model)** | Ollama on a Mac (`ollama pull qwen2.5:7b`), 4-bit |
+| `qwen2.5-7b-16k` | Qwen 2.5 7B Instruct with a 16,384-token context (**use for new runs**) | Ollama, after creating the variant (see above) |
 | `qwen2.5-7b-aml` | Qwen 2.5 7B Instruct + our AML LoRA | Ollama, after the LoRA is loaded (see below) |
 | `qwen2.5-14b` | Qwen 2.5 14B | Ollama on a Mac (`ollama pull qwen2.5:14b`) |
 | `gpt-6-luna` | GPT-6 Luna (reasoning model; no temperature; reasoning effort low) | OpenAI API |
@@ -282,7 +296,7 @@ directly, so convert it to GGUF with llama.cpp, then create the model:
 
 ```bash
 python llama.cpp/convert_lora_to_gguf.py <lora folder> --outfile aml-lora.gguf
-printf 'FROM qwen2.5:7b\nADAPTER ./aml-lora.gguf\n' > Modelfile
+printf 'FROM qwen2.5:7b\nADAPTER ./aml-lora.gguf\nPARAMETER num_ctx 16384\n' > Modelfile
 ollama create qwen2.5-7b-aml -f Modelfile
 ```
 
