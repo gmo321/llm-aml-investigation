@@ -23,6 +23,8 @@ customer data.
 - All earlier cases (HI-Small, D001–D020 and E001–E100) are now development data.
 - Next: run the baseline and harness on the new test set (Qwen 2.5 7B, GPT-6 Luna); ICL, RAG and fine-tuning
   on the same set (see Next steps).
+- **December 7:** ICL and RAG are finished on the test set; see "Round 2 results: ICL and RAG". The baseline
+  comparison waits for the p4 baseline report.
 
 ## Folders
 
@@ -200,6 +202,52 @@ Development history (Qwen 2.5 7B, 6 D cases × 5 runs): fixing the explanation r
 some normal cases, and checking the decision rules in V1 (h2) raised rule compliance from 30% to 70%,
 key-transaction recall to 0.95 and typology accuracy to 87%.
 
+## Round 2 results: ICL and RAG (prompt p4, `cases_test2.json`)
+
+Both run on `qwen2.5-7b-16k` (Qwen 2.5 7B with a 16k context, see Run), V0, one run per case. Reports:
+`harness/results/qwen2.5-7b-16k_p4h2_{icl,rag}_test2_report.md`.
+
+**ICL** (`--method icl`, `harness/examples.py`): two fixed worked examples before the case, D003 (laundering,
+fan-out with one-off counterparties) and E007 (normal, repeat customer payments). Each example's answer is
+built from the case's own facts and label, with a hand-written reason, and passes every check.
+
+**RAG** (`--method rag`, `harness/rag.py`): for each case, the two most similar labelled dev cases. Similarity
+is the Euclidean distance between z-scored features computed by the program, never the label: share of
+one-off counterparties, transactions per counterparty, number of transactions, share of inflows, alert rules
+R1–R3, and RF3, RF4, RF7, RF8. The pool is D001–D020 and E001–E100 without normal cases that have RF4 or RF7
+(P1 forbids closing them, so they would be confusing examples) and without cases of more than 15 transactions
+(so the prompt fits the 16k context). Reasons are written from a template; the evidence
+in each example answer is cut to 5 transactions, because long evidence lists taught the model to cite every
+transaction of a 143-transaction case and run out of output tokens.
+
+| Test set, 100 cases | False negatives | False positives | F1 | Accuracy | Passed all checks | Rule compliance | Key-tx recall |
+|---|---|---|---|---|---|---|---|
+| Rules only | 2% | 28% | 0.87 | 85% | — | — | — |
+| ICL, V0 | 32% | 22% | 0.72 | 73% | 25% | 60% | 0.82 |
+| RAG, V0 | 28% | 32% | 0.71 | 70% | 48% | 77% | 0.71 |
+| Fine-tuned (`qwen2.5-7b-aml`), V0 | 70% | 14% | 0.42 | 58% | 31% | 80% | 0.83 |
+| Fine-tuned (`qwen2.5-7b-aml`), V1 | 20% | 36% | 0.74 | 72% | 67% | 80% | 0.83 |
+| Baseline (`qwen2.5-7b`), V0 | | | | | | | |
+
+The baseline row waits for `qwen2.5-7b_p4h2_test2_report.md`. Fine-tuned results are from
+`harness/results/ctx16k_out4096/`.
+
+What we see so far:
+
+1. **ICL and RAG are about equal.** Both right on 57 cases, both wrong on 14; ICL alone right on 16, RAG alone
+   on 13 (McNemar p ≈ 0.71). They miss different cases.
+2. **RAG trades misses for false alarms:** fewer false negatives (14 vs 16) but more false positives (16 vs 11).
+   12 of the 16 cases only ICL got right are normal cases RAG escalated.
+3. **RAG's answers follow the rules better** (passed all checks 48% vs 25%, rule compliance 77% vs 60%). ICL's
+   most common problem was a typology on a closed case.
+4. **RAG's key-transaction recall is lower** (0.71 vs 0.82), the cost of the 5-transaction evidence cap.
+5. **No LLM setup beats "Rules only"** (85%) on this test set.
+6. Examples are copied: in a RAG answer for E021 the model repeated an example's reason word for word,
+   including a number (2.67 transactions per counterparty) that belongs to neither the case nor the examples.
+
+On the development cases (E001–E100, each case never retrieves itself) RAG reached 63% accuracy with 48%
+false positives.
+
 ## Next steps
 
 | # | Task | Depends on | Output | Status |
@@ -210,10 +258,10 @@ key-transaction recall to 0.95 and typology accuracy to 87%.
 | 4 | **Run baseline and harness (V0–V3) on `cases_test2.json`**: Qwen 2.5 7B (Ollama) and GPT-6 Luna (API); Qwen 2.5 14B if time allows | 3 | `<model>_p4h2_test2_report.md` | Next (Tracy) |
 | 5 | Build 200–300 training cases (HI-Small cases, HI-Medium without the accounts in `test2_manifest.json`, or AI-generated), with correct answers | 3 | `cases_train.json`, `train.jsonl` | Next (Kerla) |
 | 6 | Fine-tuning on Qwen 2.5 7B: train a LoRA, load it into Ollama as `qwen2.5-7b-aml` (see below), run it on `cases_test2.json` | 5 | Fine-tuned model results | Kerla |
-| 7 | ICL on `qwen2.5-7b`: two fixed examples (one laundering, one normal) from the HI-Small cases; run on `cases_test2.json` | 3 | ICL results | Gloria |
-| 8 | RAG on `qwen2.5-7b`: for each case, add the two most similar labelled HI-Small cases; run on `cases_test2.json` | 3 | RAG results | Gloria |
-| 9 | Optional: best model-side method + harness | 6–8 | Combined results | Gloria, Kerla |
-| 10 | Compare all methods with the baseline; prepare the presentation (December 7) | 4–8 | Slides | All |
+| 7 | ICL on `qwen2.5-7b`: two fixed examples (one laundering, one normal) from the HI-Small cases; run on `cases_test2.json` | 3 | `qwen2.5-7b-16k_p4h2_icl_test2_report.md` | Done (Dec 6, Gloria) |
+| 8 | RAG on `qwen2.5-7b`: for each case, add the two most similar labelled HI-Small cases; run on `cases_test2.json` | 3 | `qwen2.5-7b-16k_p4h2_rag_test2_report.md` | Done (Dec 7, Gloria) |
+| 9 | Optional: best model-side method + harness (ICL + V1) | 6–8 | Combined results | Running (Gloria) |
+| 10 | Compare all methods with the baseline; prepare the presentation (December 9; slides by December 7 evening) | 4–8 | Slides | All |
 
 The prompt (p4) and the harness (h2) must not change from now on.
 
@@ -227,6 +275,10 @@ The prompt (p4) and the harness (h2) must not change from now on.
   E cases (median 45 vs 28 transactions).
 - V1's retry message names the red flag that is wrong, so part of V1's gain comes from the program's facts.
 - RF4 can fire only because of the USD conversion (for example, euro amounts of 7,700–8,300).
+- **Output limit:** until commit d28e10e, `llm.py` sent `max_completion_tokens`, which Ollama ignores, so the
+  baseline and ICL runs had no output limit (some ICL answers were 2,000–2,500 tokens). Since then
+  `max_tokens` is sent and enforced. `qwen2.5-7b-16k` and `qwen2.5-7b-aml` therefore set `max_tokens: 4096`
+  in `config.py`; with the default 1,200, long answers are cut off and count as unreadable.
 
 ## Run
 
@@ -262,6 +314,11 @@ python run.py --model qwen2.5-7b --version V0 --cases cases_test2.json
 python run.py --model qwen2.5-7b --version V1 --cases cases_test2.json
 python report.py --model qwen2.5-7b --cases cases_test2.json
 python show.py --model qwen2.5-7b --id M001 --cases cases_test2.json
+
+# 3. ICL and RAG: --method icl or rag; results go to <model>_p4h2_<method>.db, separate from the baseline
+python run.py --model qwen2.5-7b-16k --version V0 --method rag --cases cases_test2.json --runs 1
+python report.py --model qwen2.5-7b-16k --method rag --cases cases_test2.json
+python show.py --model qwen2.5-7b-16k --method rag --id M001 --cases cases_test2.json
 ```
 
 Qwen 2.5 7B (`qwen2.5-7b`) is the main model: the baseline for ICL and RAG. Fine-tuning runs `qwen2.5-7b-aml`
