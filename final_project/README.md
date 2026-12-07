@@ -23,8 +23,8 @@ customer data.
 - All earlier cases (HI-Small, D001–D020 and E001–E100) are now development data.
 - Next: run the baseline and harness on the new test set (Qwen 2.5 7B, GPT-6 Luna); ICL, RAG and fine-tuning
   on the same set (see Next steps).
-- **December 7:** ICL and RAG are finished on the test set; see "Round 2 results: ICL and RAG". The baseline
-  comparison waits for the p4 baseline report.
+- **December 7:** baseline, ICL, RAG and fine-tuning are finished on the test set; see "Round 2 results: ICL
+  and RAG". ICL is the only method significantly better than the baseline.
 
 ## Folders
 
@@ -224,15 +224,37 @@ transaction of a 143-transaction case and run out of output tokens.
 |---|---|---|---|---|---|---|---|
 | Rules only | 2% | 28% | 0.87 | 85% | — | — | — |
 | ICL, V0 | 32% | 22% | 0.72 | 73% | 25% | 60% | 0.82 |
+| ICL, V1 (best method + harness) | 6% | 54% | 0.76 | 70% | 78% | 96% | 0.90 |
 | RAG, V0 | 28% | 32% | 0.71 | 70% | 48% | 77% | 0.71 |
 | Fine-tuned (`qwen2.5-7b-aml`), V0 | 70% | 14% | 0.42 | 58% | 31% | 80% | 0.83 |
 | Fine-tuned (`qwen2.5-7b-aml`), V1 | 20% | 36% | 0.74 | 72% | 67% | 80% | 0.83 |
-| Baseline (`qwen2.5-7b`), V0 | | | | | | | |
+| Baseline (`qwen2.5-7b`), V0 | 34% | 44% | 0.63 | 61% | 8% | 65% | 0.64 |
+| Baseline (`qwen2.5-7b`), V1 | 8% | 54% | 0.75 | 69% | 68% | 88% | 0.83 |
 
-The baseline row waits for `qwen2.5-7b_p4h2_test2_report.md`. Fine-tuned results are from
-`harness/results/ctx16k_out4096/`.
+Decisions are run 1 of each case. The baseline's answer metrics are over its 5 runs per case. Fine-tuned
+results are from `harness/results/ctx16k_out4096/`.
 
-What we see so far:
+Paired with the baseline (V0, run 1), exact McNemar:
+
+| Method | Only baseline right | Only method right | p |
+|---|---|---|---|
+| Baseline V1 | 12 | 20 | 0.215 |
+| ICL V0 | 9 | 21 | **0.043** |
+| ICL V1 | 13 | 22 | 0.175 |
+| RAG V0 | 13 | 22 | 0.175 |
+| Fine-tuned V0 | 21 | 18 | 0.749 |
+| Fine-tuned V1 | 14 | 25 | 0.108 |
+
+**ICL is the only method that beats the baseline significantly** (73% vs 61%). Worked examples also nearly
+remove invented evidence: 29% of baseline answers cite a transaction that is not in the table, 0% with ICL and
+1% with RAG. `python harness/compare.py` prints this table.
+
+**Best method + harness (ICL V1) does not add up in accuracy** (70% vs 73% for ICL V0, p = 0.72). The harness
+turns misses into false alarms (false negatives 32% → 6%, false positives 22% → 54%; 22 forced escalations,
+17 of them laundering), the same pattern as baseline V1 and fine-tuned V1. It does give the best answers:
+96% rule compliance, 78% passing every check, no invented evidence and the highest F1 of any LLM setup (0.76).
+
+ICL compared with RAG:
 
 1. **ICL and RAG are about equal.** Both right on 57 cases, both wrong on 14; ICL alone right on 16, RAG alone
    on 13 (McNemar p ≈ 0.71). They miss different cases.
@@ -260,7 +282,7 @@ false positives.
 | 6 | Fine-tuning on Qwen 2.5 7B: train a LoRA, load it into Ollama as `qwen2.5-7b-aml` (see below), run it on `cases_test2.json` | 5 | Fine-tuned model results | Kerla |
 | 7 | ICL on `qwen2.5-7b`: two fixed examples (one laundering, one normal) from the HI-Small cases; run on `cases_test2.json` | 3 | `qwen2.5-7b-16k_p4h2_icl_test2_report.md` | Done (Dec 6, Gloria) |
 | 8 | RAG on `qwen2.5-7b`: for each case, add the two most similar labelled HI-Small cases; run on `cases_test2.json` | 3 | `qwen2.5-7b-16k_p4h2_rag_test2_report.md` | Done (Dec 7, Gloria) |
-| 9 | Optional: best model-side method + harness (ICL + V1) | 6–8 | Combined results | Running (Gloria) |
+| 9 | Optional: best model-side method + harness (ICL + V1) | 6–8 | `qwen2.5-7b-16k_p4h2_icl_test2_report.md` (V1 column) | Done (Dec 7, Gloria) |
 | 10 | Compare all methods with the baseline; prepare the presentation (December 9; slides by December 7 evening) | 4–8 | Slides | All |
 
 The prompt (p4) and the harness (h2) must not change from now on.
