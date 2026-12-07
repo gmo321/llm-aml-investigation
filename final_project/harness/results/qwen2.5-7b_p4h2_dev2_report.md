@@ -1,0 +1,48 @@
+# Results: qwen2.5-7b on cases_dev2.json (100 cases)
+
+## Decisions
+
+| Metric | Rules only | V0 | V1 | V2 | V3 |
+|---|---|---|---|---|---|
+| False-negative rate | 1/50 = 2% [0%, 10%] | 7/50 = 14% [7%, 26%] | n/a | n/a | n/a |
+| False-positive rate | 18/50 = 36% [24%, 50%] | 24/50 = 48% [35%, 61%] | n/a | n/a | n/a |
+| Precision | 49/67 = 73% [61%, 82%] | 43/67 = 64% [52%, 75%] | n/a | n/a | n/a |
+| Recall | 49/50 = 98% [90%, 100%] | 43/50 = 86% [74%, 93%] | n/a | n/a | n/a |
+| F1 | 0.84 | 0.74 | n/a | n/a | n/a |
+| Accuracy | 81/100 = 81% [72%, 87%] | 69/100 = 69% [59%, 77%] | n/a | n/a | n/a |
+
+Positive class = laundering (escalate). Precision is measured on a 1:1 sample, so it is higher than it would be in a real alert queue, where most alerts are false positives.
+
+V1 decisions forced to escalate because run 1 still failed the checks: 0 (0 laundering, 0 false positives). A forced escalation of a laundering case counts as right, but the model did not decide it.
+
+## Answers (all runs)
+
+| Metric | V0 | V1 |
+|---|---|---|
+| Readable JSON | 100/100 = 100% [96%, 100%] | n/a |
+| Passed all checks (final answer) | 6/100 = 6% [3%, 12%] | n/a |
+| Evidence fabrication rate | 34/100 = 34% [25%, 44%] | n/a |
+| Key-transaction recall (laundering) | 0.70 (n=50) | n/a |
+| Key-transaction precision (laundering) | 0.47 (n=50) | n/a |
+| pass^5 | n/a | n/a |
+| fail^5 | n/a | n/a |
+| Typology accuracy (laundering) | 30/50 = 60% [46%, 72%] | n/a |
+| Rule compliance rate | 69/100 = 69% [59%, 77%] | n/a |
+
+## Paired comparisons (McNemar, exact)
+
+| Comparison | only first right | only second right | p |
+|---|---|---|---|
+| Rules only vs V0 | 22 | 10 | 0.050 |
+| V0 vs V1 | 0 | 0 | 1.000 |
+| V1 vs V2 | 0 | 0 | 1.000 |
+| V2 vs V3 | 0 | 0 | 1.000 |
+
+## Hard cases: only RF2 present (33 cases)
+
+| Metric | Rules only | V0 | V1 | V2 | V3 |
+|---|---|---|---|---|---|
+| False-negative rate | 1/1 = 100% [21%, 100%] | 0/1 = 0% [0%, 79%] | n/a | n/a | n/a |
+| False-positive rate | 0/32 = 0% [0%, 11%] | 15/32 = 47% [31%, 64%] | n/a | n/a | n/a |
+
+Rates: count/total = rate [95% Wilson interval]. An invalid V0 answer counts as wrong.

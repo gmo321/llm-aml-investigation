@@ -1,0 +1,109 @@
+====================================================================================================
+D013   truth: laundering, typology fan_in
+Customer: Corporation, Restaurant group   Alert: R1_FAN_IN
+Transactions: 6; counterparties 6, seen once 6 (100%); red flags present (all versions' facts): RF2, RF8
+First transactions:
+   T0001 2022-09-05T23:56 IN  011:8001BF230       12,308.58 USD (10,504.14 Euro, ACH)
+   T0002 2022-09-06T22:49 IN  022:80027F7A0        4,425.90 USD (3,777.06 Euro, ACH)
+   T0003 2022-09-06T23:16 IN  023:800176CF0       18,740.45 USD (15,993.10 Euro, ACH)
+   T0004 2022-09-07T12:44 IN  023:8000FFF70       14,534.72 USD (12,403.93 Euro, ACH)
+   T0005 2022-09-08T07:37 IN  023:8001665B0        1,589.69 USD (1,356.64 Euro, ACH)
+   T0006 2022-09-08T18:16 IN  022:800062E20       14,218.55 USD (12,134.11 Euro, ACH)
+
+--- round 1 (p3)  qwen2.5-7b  V0
+  run 1: escalate  risk medium  flags RF1!,RF2!               [failed checks]
+         reason: RF1 and RF2 are present and not explained by the customer's profile.
+  run 2: escalate  risk medium  flags RF1!,RF2!,RF5!          [failed checks]
+         reason: Multiple transactions from different counterparties and multiple round amounts are inconsistent with the customer's profile and expected activity.
+  run 3: escalate  risk medium  flags RF1!,RF2!,RF5!          [failed checks]
+         reason: Multiple red flags present and not explained, indicating potential money laundering.
+  run 4: escalate  risk medium  flags RF2!                    [failed checks]
+         reason: Multiple distinct counterparties without clear business purpose.
+  run 5: escalate  risk medium  flags RF2!                  
+         reason: RF2 is present and not explained by the customer's profile.
+
+--- round 1 (p3)  qwen2.5-7b  V1
+  run 1: close     risk low     flags RF2                   
+         reason: RF2 is explained by the transactions being consistent with ordinary trade for the industry.
+  run 2: escalate  risk medium  flags RF1!,RF2!               [failed checks]
+         reason: RF1 and RF2 are present and not explained.
+  run 3: close     risk low     flags RF2                   
+         reason: RF2 is present but explained by ordinary trade activity.
+  run 4: escalate  risk medium  flags RF1!,RF2!               [failed checks]
+         reason: Multiple incoming transactions from different senders and total inflow exceeds expected monthly amount, requiring further investigation.
+  run 5: escalate  risk medium  flags RF1!,RF2                [failed checks]
+         reason: RF1 is present and not explained, and RF2 is explained but RF1 cannot be closed due to the fan_in typology.
+
+--- round 1 (p3)  gpt-6-luna  V0
+  run 1: close     risk low     flags RF2                   
+         reason: Close because the six varied ACH inflows from distinct counterparties are consistent with ordinary restaurant-group receipts, and no other red flag is present.
+  run 2: close     risk low     flags RF2                   
+         reason: Close because the six varied ACH inflows from distinct counterparties are consistent with ordinary restaurant-group receipts, and no other red flags are present
+  run 3: escalate  risk medium  flags RF2!                  
+         reason: Escalate because six ACH inflows from five distinct counterparties arrived in a short burst, and the available information does not establish a clear business p
+  run 4: close     risk low     flags RF2                   
+         reason: The six varied ACH inflows from distinct counterparties are consistent with restaurant-group receipts, remain below expected monthly inflow, and are not followe
+  run 5: escalate  risk medium  flags RF2!                  
+         reason: Escalate because six distinct senders provided over $10,000 in a short burst, and the transaction pattern is not sufficiently explained by the available restaur
+
+--- round 1 (p3)  gpt-6-luna  V1
+  run 1: escalate  risk medium  flags RF2!                  
+         reason: Escalate because six distinct senders paid the restaurant group in a short burst, and the available information does not establish this ACH fan-in as ordinary b
+  run 2: escalate  risk medium  flags RF2!                  
+         reason: Escalate because six distinct senders sent funds in a short period, and this burst of EUR-origin ACH inflows is not clearly explained by the restaurant group's 
+  run 3: close     risk low     flags RF2                   
+         reason: Close because the six varied ACH inflows are consistent with ordinary receipts for a restaurant group, and no other red flags are present.
+  run 4: close     risk low     flags RF2                   
+         reason: The six varied ACH inflows are consistent with ordinary receipts for a restaurant group, and no other red flags are present.
+  run 5: close     risk low     flags RF2                   
+         reason: Close because the six varied ACH inflows from distinct senders are consistent with ordinary restaurant business, and total inflow is below the expected monthly 
+
+--- round 2 (p4)  qwen2.5-7b  V0
+  run 1: escalate  risk medium  flags RF2!,RF8!               [failed checks]
+         reason: Multiple counterparties and transactions with large amounts received from different sources within a short period, without a clear explanation.
+  run 2: escalate  risk medium  flags RF2!                    [failed checks]
+         reason: RF2 is present and not explained by the customer's profile.
+  run 3: escalate  risk medium  flags RF2!                    [failed checks]
+         reason: Multiple counterparties with no established relationships and large transactions, without an explanation in the customer's profile.
+  run 4: escalate  risk high    flags RF2!                    [failed checks]
+         reason: Multiple incoming transactions from distinct counterparties without a clear business rationale.
+  run 5: escalate  risk high    flags RF2!                    [failed checks]
+         reason: Multiple distinct senders and receivers without an established business relationship.
+
+--- round 2 (p4)  qwen2.5-7b  V1
+  run 1: escalate  risk high    flags RF2!,RF8!             
+         reason: Multiple one-time counterparties and no outflows indicate suspicious activity.
+  run 2: escalate  risk high    flags RF2!,RF8!             
+         reason: The case shows many distinct counterparties and one-time transactions, which are not explained by the customer's profile.
+  run 3: escalate  risk high    flags RF2!,RF8!             
+         reason: Multiple distinct senders and one-time counterparties are present without a clear explanation.
+  run 4: escalate  risk high    flags RF2!,RF8!             
+         reason: Multiple senders and one-time counterparties, no established business relationships, and high inflow without corresponding outflow.
+  run 5: escalate  risk high    flags RF2!,RF8!             
+         reason: The case involves many counterparties with no outflows, which is suspicious.
+
+--- round 2 (p4)  gpt-6-luna  V0
+  run 1: escalate  risk high    flags RF2!,RF8!             
+         reason: Escalate because six distinct one-time senders triggered RF2 and RF8, and the restaurant-group profile does not explain the unrelated counterparties.
+  run 2: escalate  risk medium  flags RF2!,RF8!             
+         reason: Escalate because six distinct counterparties sent funds and each appears only once, with no profile-based explanation for these one-time relationships.
+  run 3: escalate  risk medium  flags RF2!,RF8!             
+         reason: Escalate because the account received funds from six one-time counterparties, with no profile-based explanation for this pattern.
+  run 4: escalate  risk medium  flags RF2!,RF8!             
+         reason: Escalate because six distinct one-time counterparties sent over $10,000 in total, with no profile-based explanation for the pattern.
+  run 5: escalate  risk high    flags RF2!,RF8!             
+         reason: Escalate because six one-time counterparties sent funds totaling over USD 10,000, with no profile-based explanation for the pattern.
+
+--- round 2 (p4)  gpt-6-luna  V1
+  run 1: escalate  risk high    flags RF2!,RF8!             
+         reason: Escalate because the account received funds from six one-time counterparties, and the restaurant group profile provides no clear reason for this pattern.
+  run 2: escalate  risk medium  flags RF2!,RF8!             
+         reason: Escalate because six distinct senders provided over $10,000 in total, all counterparties appeared only once, and the profile gives no clear reason for this patt
+  run 3: escalate  risk high    flags RF2!,RF8!             
+         reason: Escalate because six distinct one-time senders provided over $10,000 in aggregate, with no stated business rationale for the pattern.
+  run 4: escalate  risk medium  flags RF2!,RF8!             
+         reason: Escalate because funds totaling over $10,000 arrived from six distinct one-time counterparties, and the profile provides no clear reason for this pattern.
+  run 5: escalate  risk medium  flags RF2!,RF8!             
+         reason: Escalate because six one-time senders contributed more than $10,000 in total, and the restaurant-group profile does not explain the many unrelated counterpartie
+
+flags: present red flags; '!' = marked not explained

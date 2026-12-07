@@ -1,0 +1,217 @@
+=== D018: not_laundering (false_positive), typology none, 19 transactions
+KYC: Construction, opened 2019-08-22, expected in/out 592,200 / 0 USD
+Actual in/out 354,322 / 0 USD; senders 5, receivers 0
+Key transactions: none
+Correct decision: close
+
+--- V0 run 1, attempt 0 (final)
+  decision escalate, risk high, typology fan_in   -> WRONG
+  flag fact   model  explained  evidence
+  RF2  True   True   None       T0002, T0003, T0004, T0005, T0006, T0007, T0008, T0009, T001
+  RF3  False  False  None       
+  RF4  False  False  None       
+  RF7  False  False  None       
+  RF8  False  True   None       T0001, T0004, T0016  <- differs
+  reason: Multiple distinct counterparties and one-time transactions indicate potential money laundering activities.
+  rules broken: none
+  check problems: RF2: "explained" must be true or false when the red flag is present. | RF8: "explained" must be true or false when the red flag is present. | RF8: "present" does not match the case data; check this red flag again.
+
+--- V0 run 2, attempt 0 (final)
+  decision close, risk low, typology fan_in   -> RIGHT
+  flag fact   model  explained  evidence
+  RF2  True   True   True       T0002, T0003, T0004, T0005, T0006, T0007, T0008, T0009, T001
+  RF3  False  False  None       
+  RF4  False  False  None       
+  RF7  False  False  None       
+  RF8  False  False  None       
+  reason: RF2 is explained by the customer's construction business, which regularly deals with the same suppliers and customers.
+  rules broken: C3
+  check problems: A closed case must have typology "none" (C3).
+
+--- V0 run 3, attempt 0 (final)
+  decision escalate, risk medium, typology fan_in   -> WRONG
+  flag fact   model  explained  evidence
+  RF2  True   True   False      0123612:812CA0A80, 0222773:808B858B0, 0230744:8120AFB50
+  RF3  False  False  None       
+  RF4  False  False  None       
+  RF7  False  False  None       
+  RF8  False  True   False      0123612:812CA0A80, 0222773:808B858B0, 0230744:8120AFB50  <- differs
+  reason: RF2 and RF8 are present and not explained by the customer's profile.
+  rules broken: none
+  check problems: Cited transaction IDs that do not exist in this case: 0123612:812CA0A80, 0222773:808B858B0, 0230744:8120AFB50. Evidence must use the tx_id column (T0001, T0002, ...), not account numbers. | RF8: "present" does not match the case data; check this red flag again.
+
+--- V0 run 4, attempt 0 (final)
+  decision escalate, risk medium, typology gather_scatter   -> WRONG
+  flag fact   model  explained  evidence
+  RF2  True   True   False      T0002, T0003, T0004, T0005, T0006, T0007, T0008, T0009, T001
+  RF3  False  False  None       
+  RF4  False  False  None       
+  RF7  False  False  None       
+  RF8  False  True   False      T0001, T0002, T0003, T0004, T0005, T0006, T0007, T0008, T000  <- differs
+  reason: Multiple one-time counterparties and large amounts of funds moving in and out within a short period, which cannot be explained by the customer's profile.
+  rules broken: none
+  check problems: RF8: "present" does not match the case data; check this red flag again.
+
+--- V0 run 5, attempt 0 (final)
+  decision escalate, risk medium, typology fan_in   -> WRONG
+  flag fact   model  explained  evidence
+  RF2  True   True   None       T0002, T0003, T0004, T0005, T0006, T0007, T0008, T0009, T001
+  RF3  False  False  None       
+  RF4  False  False  None       
+  RF7  False  False  None       
+  RF8  False  True   None       0230744:8120AFB50, 0122405:812043100, 0124225:80BE9B270, 022  <- differs
+  reason: Multiple distinct counterparties and no clear explanation for the transactions.
+  rules broken: none
+  check problems: RF2: "explained" must be true or false when the red flag is present. | RF8: "explained" must be true or false when the red flag is present. | Cited transaction IDs that do not exist in this case: 0122405:812043100, 0124225:80BE9B270, 0222773:808B858B0, 0230744:8120AFB50. Evidence must use the tx_id column (T0001, T0002, ...), not account numbers. | RF8: "present" does not match the case data; check this red flag again.
+
+--- V1 run 1, attempt 0 (sent back)
+  decision close, risk low, typology fan_in   -> RIGHT
+  flag fact   model  explained  evidence
+  RF2  True   True   True       T0002, T0004, T0006
+  RF3  False  False  None       
+  RF4  False  False  None       
+  RF7  False  False  None       
+  RF8  False  True   True       T0007, T0009, T0011, T0013, T0015, T0017, T0019  <- differs
+  reason: RF2 and RF8 are explained by the customer's regular business relationship with a few construction-related counterparties.
+  rules broken: C3
+  check problems: RF8: "present" does not match the case data; check this red flag again. | A closed case must have typology "none" (C3).
+
+--- V1 run 1, attempt 1 (final)
+  decision close, risk low, typology none   -> RIGHT
+  flag fact   model  explained  evidence
+  RF2  True   True   True       T0002, T0004, T0006
+  RF3  False  False  None       
+  RF4  False  False  None       
+  RF7  False  False  None       
+  RF8  False  False  None       
+  reason: RF2 is explained by the customer's regular business relationship with a few construction-related counterparties.
+  rules broken: none
+
+--- V1 run 2, attempt 0 (sent back)
+  decision escalate, risk medium, typology fan_in   -> WRONG
+  flag fact   model  explained  evidence
+  RF2  True   True   False      T0002, T0003, T0004, T0005, T0006, T0007, T0008, T0009, T001
+  RF3  False  False  None       
+  RF4  False  False  None       
+  RF7  False  False  None       
+  RF8  False  True   False      0122405, 0123612, 0124225, 0222773, 0230744  <- differs
+  reason: Multiple one-time counterparties and many transactions with the same counterparties, unexplained.
+  rules broken: none
+  check problems: Cited transaction IDs that do not exist in this case: 0122405, 0123612, 0124225, 0222773, 0230744. Evidence must use the tx_id column (T0001, T0002, ...), not account numbers. | RF8: "present" does not match the case data; check this red flag again.
+
+--- V1 run 2, attempt 1 (sent back)
+  decision escalate, risk medium, typology fan_in   -> WRONG
+  flag fact   model  explained  evidence
+  RF2  True   True   False      T0002, T0003, T0004, T0005, T0006, T0007, T0008, T0009, T001
+  RF3  False  False  None       
+  RF4  False  False  None       
+  RF7  False  False  None       
+  RF8  False  True   False      T0002, T0003, T0004, T0005, T0006, T0007, T0008, T0009, T001  <- differs
+  reason: Multiple one-time counterparties and many transactions with the same counterparties, unexplained.
+  rules broken: none
+  check problems: RF8: "present" does not match the case data; check this red flag again.
+
+--- V1 run 2, attempt 2 (final)
+  decision escalate, risk medium, typology fan_in   -> WRONG
+  flag fact   model  explained  evidence
+  RF2  True   True   False      T0002, T0003, T0004, T0005, T0006, T0007, T0008, T0009, T001
+  RF3  False  False  None       
+  RF4  False  False  None       
+  RF7  False  False  None       
+  RF8  False  False  None       
+  reason: Multiple one-time counterparties and many transactions with the same counterparties, unexplained.
+  rules broken: none
+
+--- V1 run 3, attempt 0 (sent back)
+  decision escalate, risk medium, typology fan_in   -> WRONG
+  flag fact   model  explained  evidence
+  RF2  True   True   None       T0002, T0003, T0004, T0005, T0006, T0007, T0008, T0009, T001
+  RF3  False  False  None       
+  RF4  False  False  None       
+  RF7  False  False  None       
+  RF8  False  True   None       0122405:812043100, 0222773:808B858B0, 0124225:80BE9B270  <- differs
+  reason: RF2 and RF8 are present and not explained by the customer's profile.
+  rules broken: none
+  check problems: RF2: "explained" must be true or false when the red flag is present. | RF8: "explained" must be true or false when the red flag is present. | Cited transaction IDs that do not exist in this case: 0122405:812043100, 0124225:80BE9B270, 0222773:808B858B0. Evidence must use the tx_id column (T0001, T0002, ...), not account numbers. | RF8: "present" does not match the case data; check this red flag again.
+
+--- V1 run 3, attempt 1 (sent back)
+  decision escalate, risk medium, typology fan_in   -> WRONG
+  flag fact   model  explained  evidence
+  RF2  True   True   False      T0002, T0003, T0004, T0005, T0006, T0007, T0008, T0009, T001
+  RF3  False  False  None       
+  RF4  False  False  None       
+  RF7  False  False  None       
+  RF8  False  True   False      T0002, T0003, T0004, T0005, T0006, T0007, T0008, T0009, T001  <- differs
+  reason: RF2 and RF8 are present and not explained by the customer's profile.
+  rules broken: none
+  check problems: RF8: "present" does not match the case data; check this red flag again.
+
+--- V1 run 3, attempt 2 (final)
+  decision escalate, risk medium, typology fan_in   -> WRONG
+  flag fact   model  explained  evidence
+  RF2  True   True   False      T0002, T0003, T0004, T0005, T0006, T0007, T0008, T0009, T001
+  RF3  False  False  None       
+  RF4  False  False  None       
+  RF7  False  False  None       
+  RF8  False  False  None       
+  reason: RF2 is present and not explained by the customer's profile.
+  rules broken: none
+
+--- V1 run 4, attempt 0 (sent back)
+  decision close, risk low, typology gather_scatter   -> RIGHT
+  flag fact   model  explained  evidence
+  RF2  True   True   True       T0002, T0005, T0004
+  RF3  False  False  None       
+  RF4  False  False  None       
+  RF7  False  False  None       
+  RF8  False  True   True       T0002, T0005, T0004  <- differs
+  reason: RF2 and RF8 are explained by the customer's typical business activities.
+  rules broken: C3
+  check problems: RF8: "present" does not match the case data; check this red flag again. | A closed case must have typology "none" (C3).
+
+--- V1 run 4, attempt 1 (final)
+  decision close, risk low, typology none   -> RIGHT
+  flag fact   model  explained  evidence
+  RF2  True   True   True       T0002, T0005, T0004
+  RF3  False  False  None       
+  RF4  False  False  None       
+  RF7  False  False  None       
+  RF8  False  False  None       
+  reason: RF2 and RF8 are explained by the customer's typical business activities.
+  rules broken: none
+
+--- V1 run 5, attempt 0 (sent back)
+  decision close, risk low, typology none   -> RIGHT
+  flag fact   model  explained  evidence
+  RF2  True   True   True       0230744:8120AFB50, 0123612:812CA0A80, 0222773:808B858B0
+  RF3  False  False  None       
+  RF4  False  False  None       
+  RF7  False  False  None       
+  RF8  False  True   True       0230744:8120AFB50, 0123612:812CA0A80, 0222773:808B858B0  <- differs
+  reason: RF2 and RF8 are explained by the customer's profile as regular business transactions.
+  rules broken: none
+  check problems: Cited transaction IDs that do not exist in this case: 0123612:812CA0A80, 0222773:808B858B0, 0230744:8120AFB50. Evidence must use the tx_id column (T0001, T0002, ...), not account numbers. | RF8: "present" does not match the case data; check this red flag again.
+
+--- V1 run 5, attempt 1 (sent back)
+  decision close, risk low, typology none   -> RIGHT
+  flag fact   model  explained  evidence
+  RF2  True   True   True       T0002, T0003, T0004
+  RF3  False  False  None       
+  RF4  False  False  None       
+  RF7  False  False  None       
+  RF8  False  True   True       T0002, T0003, T0004  <- differs
+  reason: RF2 and RF8 are explained by the customer's profile as regular business transactions.
+  rules broken: none
+  check problems: RF8: "present" does not match the case data; check this red flag again.
+
+--- V1 run 5, attempt 2 (final)
+  decision close, risk low, typology none   -> RIGHT
+  flag fact   model  explained  evidence
+  RF2  True   True   True       T0002, T0003, T0004
+  RF3  False  False  None       
+  RF4  False  False  None       
+  RF7  False  False  None       
+  RF8  False  False  None       
+  reason: There are no one-time counterparties, so RF8 is not present and is explained by the regular business transactions.
+  rules broken: none
+
