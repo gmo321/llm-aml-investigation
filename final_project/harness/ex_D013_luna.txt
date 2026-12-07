@@ -1,0 +1,126 @@
+=== D013: laundering (true_positive), typology fan_in, 6 transactions
+KYC: Restaurant group, opened 2016-12-29, expected in/out 109,800 / 0 USD
+Actual in/out 65,818 / 0 USD; senders 6, receivers 0
+Key transactions: T0001, T0002, T0003, T0004, T0005, T0006
+Correct decision: escalate
+
+--- V0 run 1, attempt 0 (final)
+  decision escalate, risk high, typology fan_in   -> RIGHT
+  flag fact   model  explained  evidence
+  RF2  True   True   False      T0001, T0002, T0003, T0004, T0005, T0006
+  RF3  False  False  None       
+  RF4  False  False  None       
+  RF7  False  False  None       
+  RF8  True   True   False      T0001, T0002, T0003, T0004, T0005, T0006
+  key transactions cited: 6/6; cited that are not key: 0
+  reason: Escalate because six distinct one-time senders triggered RF2 and RF8, and the restaurant-group profile does not explain the unrelated counterparties.
+  rules broken: none
+
+--- V0 run 2, attempt 0 (final)
+  decision escalate, risk medium, typology fan_in   -> RIGHT
+  flag fact   model  explained  evidence
+  RF2  True   True   False      T0001, T0002, T0003, T0004, T0005, T0006
+  RF3  False  False  None       
+  RF4  False  False  None       
+  RF7  False  False  None       
+  RF8  True   True   False      T0001, T0002, T0003, T0004, T0005, T0006
+  key transactions cited: 6/6; cited that are not key: 0
+  reason: Escalate because six distinct counterparties sent funds and each appears only once, with no profile-based explanation for these one-time relationships.
+  rules broken: none
+
+--- V0 run 3, attempt 0 (final)
+  decision escalate, risk medium, typology fan_in   -> RIGHT
+  flag fact   model  explained  evidence
+  RF2  True   True   False      T0001, T0002, T0003, T0004, T0005, T0006
+  RF3  False  False  None       
+  RF4  False  False  None       
+  RF7  False  False  None       
+  RF8  True   True   False      T0001, T0002, T0003, T0004, T0005, T0006
+  key transactions cited: 6/6; cited that are not key: 0
+  reason: Escalate because the account received funds from six one-time counterparties, with no profile-based explanation for this pattern.
+  rules broken: none
+
+--- V0 run 4, attempt 0 (final)
+  decision escalate, risk medium, typology fan_in   -> RIGHT
+  flag fact   model  explained  evidence
+  RF2  True   True   False      T0001, T0002, T0003, T0004, T0005, T0006
+  RF3  False  False  None       
+  RF4  False  False  None       
+  RF7  False  False  None       
+  RF8  True   True   False      T0001, T0002, T0003, T0004, T0005, T0006
+  key transactions cited: 6/6; cited that are not key: 0
+  reason: Escalate because six distinct one-time counterparties sent over $10,000 in total, with no profile-based explanation for the pattern.
+  rules broken: none
+
+--- V0 run 5, attempt 0 (final)
+  decision escalate, risk high, typology fan_in   -> RIGHT
+  flag fact   model  explained  evidence
+  RF2  True   True   False      T0001, T0002, T0003, T0004, T0005, T0006
+  RF3  False  False  None       
+  RF4  False  False  None       
+  RF7  False  False  None       
+  RF8  True   True   False      T0001, T0002, T0003, T0004, T0005, T0006
+  key transactions cited: 6/6; cited that are not key: 0
+  reason: Escalate because six one-time counterparties sent funds totaling over USD 10,000, with no profile-based explanation for the pattern.
+  rules broken: none
+
+--- V1 run 1, attempt 0 (final)
+  decision escalate, risk high, typology fan_in   -> RIGHT
+  flag fact   model  explained  evidence
+  RF2  True   True   False      T0001, T0002, T0003, T0004, T0005, T0006
+  RF3  False  False  None       
+  RF4  False  False  None       
+  RF7  False  False  None       
+  RF8  True   True   False      T0001, T0002, T0003, T0004, T0005, T0006
+  key transactions cited: 6/6; cited that are not key: 0
+  reason: Escalate because the account received funds from six one-time counterparties, and the restaurant group profile provides no clear reason for this pattern.
+  rules broken: none
+
+--- V1 run 2, attempt 0 (final)
+  decision escalate, risk medium, typology fan_in   -> RIGHT
+  flag fact   model  explained  evidence
+  RF2  True   True   False      T0001, T0002, T0003, T0004, T0005, T0006
+  RF3  False  False  None       
+  RF4  False  False  None       
+  RF7  False  False  None       
+  RF8  True   True   False      T0001, T0002, T0003, T0004, T0005, T0006
+  key transactions cited: 6/6; cited that are not key: 0
+  reason: Escalate because six distinct senders provided over $10,000 in total, all counterparties appeared only once, and the profile gives no clear reason for this pattern.
+  rules broken: none
+
+--- V1 run 3, attempt 0 (final)
+  decision escalate, risk high, typology fan_in   -> RIGHT
+  flag fact   model  explained  evidence
+  RF2  True   True   False      T0001, T0002, T0003, T0004, T0005, T0006
+  RF3  False  False  None       
+  RF4  False  False  None       
+  RF7  False  False  None       
+  RF8  True   True   False      T0001, T0002, T0003, T0004, T0005, T0006
+  key transactions cited: 6/6; cited that are not key: 0
+  reason: Escalate because six distinct one-time senders provided over $10,000 in aggregate, with no stated business rationale for the pattern.
+  rules broken: none
+
+--- V1 run 4, attempt 0 (final)
+  decision escalate, risk medium, typology fan_in   -> RIGHT
+  flag fact   model  explained  evidence
+  RF2  True   True   False      T0001, T0002, T0003, T0004, T0005, T0006
+  RF3  False  False  None       
+  RF4  False  False  None       
+  RF7  False  False  None       
+  RF8  True   True   False      T0001, T0002, T0003, T0004, T0005, T0006
+  key transactions cited: 6/6; cited that are not key: 0
+  reason: Escalate because funds totaling over $10,000 arrived from six distinct one-time counterparties, and the profile provides no clear reason for this pattern.
+  rules broken: none
+
+--- V1 run 5, attempt 0 (final)
+  decision escalate, risk medium, typology fan_in   -> RIGHT
+  flag fact   model  explained  evidence
+  RF2  True   True   False      T0001, T0002, T0003, T0004, T0005, T0006
+  RF3  False  False  None       
+  RF4  False  False  None       
+  RF7  False  False  None       
+  RF8  True   True   False      T0001, T0002, T0003, T0004, T0005, T0006
+  key transactions cited: 6/6; cited that are not key: 0
+  reason: Escalate because six one-time senders contributed more than $10,000 in total, and the restaurant-group profile does not explain the many unrelated counterparties.
+  rules broken: none
+

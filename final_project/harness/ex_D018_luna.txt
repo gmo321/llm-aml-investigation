@@ -1,0 +1,117 @@
+=== D018: not_laundering (false_positive), typology none, 19 transactions
+KYC: Construction, opened 2019-08-22, expected in/out 592,200 / 0 USD
+Actual in/out 354,322 / 0 USD; senders 5, receivers 0
+Key transactions: none
+Correct decision: close
+
+--- V0 run 1, attempt 0 (final)
+  decision escalate, risk high, typology fan_in   -> WRONG
+  flag fact   model  explained  evidence
+  RF2  True   True   False      T0001, T0002, T0004, T0007, T0019
+  RF3  False  False  None       
+  RF4  False  False  None       
+  RF7  False  False  None       
+  RF8  False  True   False      T0001, T0004, T0007, T0019  <- differs
+  reason: Escalate because funds arrive from multiple counterparties, most of whom transact only once, with no profile-based explanation for these one-time relationships.
+  rules broken: none
+  check problems: RF8: "present" does not match the case data; check this red flag again.
+
+--- V0 run 2, attempt 0 (final)
+  decision escalate, risk medium, typology fan_in   -> WRONG
+  flag fact   model  explained  evidence
+  RF2  True   True   False      T0001, T0002, T0004
+  RF3  False  False  None       
+  RF4  False  False  None       
+  RF7  False  False  None       
+  RF8  False  False  None       
+  reason: Escalate because inflows exceed USD 10,000 from at least three distinct counterparties, and the activity is not explained by recurring relationships or the customer's profile.
+  rules broken: none
+
+--- V0 run 3, attempt 0 (final)
+  decision escalate, risk medium, typology fan_in   -> WRONG
+  flag fact   model  explained  evidence
+  RF2  True   True   False      T0001, T0002, T0004
+  RF3  False  False  None       
+  RF4  False  False  None       
+  RF7  False  False  None       
+  RF8  False  False  None       
+  reason: Escalate because funds totaling over USD 10,000 arrive from at least three distinct counterparties, and most counterparties do not show repeated activity.
+  rules broken: none
+
+--- V0 run 4, attempt 0 (final)
+  decision escalate, risk medium, typology fan_in   -> WRONG
+  flag fact   model  explained  evidence
+  RF2  True   True   False      T0001, T0002, T0004
+  RF3  False  False  None       
+  RF4  False  False  None       
+  RF7  False  False  None       
+  RF8  False  False  None       
+  reason: Escalate because funds came from at least three distinct counterparties and most counterparties do not show repeated relationships to explain the fan-in.
+  rules broken: none
+
+--- V0 run 5, attempt 0 (final)
+  decision escalate, risk medium, typology fan_in   -> WRONG
+  flag fact   model  explained  evidence
+  RF2  True   True   False      T0001, T0002, T0004
+  RF3  False  False  None       
+  RF4  False  False  None       
+  RF7  False  False  None       
+  RF8  False  False  None       
+  reason: Escalate because inflows involve at least three distinct senders and exceed $10,000, while most counterparties do not recur enough to explain the activity.
+  rules broken: none
+
+--- V1 run 1, attempt 0 (final)
+  decision escalate, risk medium, typology fan_in   -> WRONG
+  flag fact   model  explained  evidence
+  RF2  True   True   False      T0001, T0002, T0004, T0007, T0019
+  RF3  False  False  None       
+  RF4  False  False  None       
+  RF7  False  False  None       
+  RF8  False  False  None       
+  reason: Escalate because five distinct senders provide more than $10,000 in inflows, and the majority of counterparties do not have repeat activity to explain the fan-in pattern.
+  rules broken: none
+
+--- V1 run 2, attempt 0 (final)
+  decision escalate, risk medium, typology fan_in   -> WRONG
+  flag fact   model  explained  evidence
+  RF2  True   True   False      T0001, T0002, T0004, T0007, T0016, T0019
+  RF3  False  False  None       
+  RF4  False  False  None       
+  RF7  False  False  None       
+  RF8  False  False  None       
+  reason: Escalate because inflows exceed $10,000 from five distinct senders, with three appearing only once, so the fan-in activity is not explained by an established trading pattern.
+  rules broken: none
+
+--- V1 run 3, attempt 0 (final)
+  decision escalate, risk medium, typology fan_in   -> WRONG
+  flag fact   model  explained  evidence
+  RF2  True   True   False      T0001, T0002, T0003, T0004, T0005, T0006, T0007, T0008, T000
+  RF3  False  False  None       
+  RF4  False  False  None       
+  RF7  False  False  None       
+  RF8  False  False  None       
+  reason: Escalate because substantial inflows from multiple senders trigger RF2, and repeated activity with only some counterparties does not explain the concentration of one-time senders for this construction business.
+  rules broken: none
+
+--- V1 run 4, attempt 0 (final)
+  decision escalate, risk medium, typology fan_in   -> WRONG
+  flag fact   model  explained  evidence
+  RF2  True   True   False      T0001, T0002, T0003, T0004, T0007, T0016, T0019
+  RF3  False  False  None       
+  RF4  False  False  None       
+  RF7  False  False  None       
+  RF8  False  False  None       
+  reason: Escalate because inflows exceed $10,000 from multiple senders, and the customer profile does not explain the activity given that most counterparties do not recur.
+  rules broken: none
+
+--- V1 run 5, attempt 0 (final)
+  decision escalate, risk medium, typology fan_in   -> WRONG
+  flag fact   model  explained  evidence
+  RF2  True   True   False      T0001, T0002, T0004, T0007, T0019
+  RF3  False  False  None       
+  RF4  False  False  None       
+  RF7  False  False  None       
+  RF8  False  False  None       
+  reason: Escalate because substantial funds came from five senders and the profile does not explain this fan-in activity.
+  rules broken: none
+

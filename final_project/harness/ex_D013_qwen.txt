@@ -1,0 +1,157 @@
+=== D013: laundering (true_positive), typology fan_in, 6 transactions
+KYC: Restaurant group, opened 2016-12-29, expected in/out 109,800 / 0 USD
+Actual in/out 65,818 / 0 USD; senders 6, receivers 0
+Key transactions: T0001, T0002, T0003, T0004, T0005, T0006
+Correct decision: escalate
+
+--- V0 run 1, attempt 0 (final)
+  decision escalate, risk medium, typology fan_in   -> RIGHT
+  flag fact   model  explained  evidence
+  RF2  True   True   False      011:8001BF230, 022:80027F7A0, 023:800176CF0
+  RF3  False  False  None       
+  RF4  False  False  None       
+  RF7  False  False  None       
+  RF8  True   True   False      011:8001BF230, 022:80027F7A0, 023:800176CF0, 023:8000FFF70, 
+  key transactions cited: 0/6; cited that are not key: 5
+  reason: Multiple counterparties and transactions with large amounts received from different sources within a short period, without a clear explanation.
+  rules broken: none
+  check problems: Cited transaction IDs that do not exist in this case: 011:8001BF230, 022:800062E20, 022:80027F7A0, 023:8000FFF70, 023:800176CF0. Evidence must use the tx_id column (T0001, T0002, ...), not account numbers.
+
+--- V0 run 2, attempt 0 (final)
+  decision escalate, risk medium, typology fan_in   -> RIGHT
+  flag fact   model  explained  evidence
+  RF2  True   True   False      011:8001BF230, 022:80027F7A0, 023:800176CF0
+  RF3  False  False  None       
+  RF4  False  False  None       
+  RF7  False  False  None       
+  RF8  True   False  None         <- differs
+  key transactions cited: 0/6; cited that are not key: 3
+  reason: RF2 is present and not explained by the customer's profile.
+  rules broken: none
+  check problems: Cited transaction IDs that do not exist in this case: 011:8001BF230, 022:80027F7A0, 023:800176CF0. Evidence must use the tx_id column (T0001, T0002, ...), not account numbers. | RF8: "present" does not match the case data; check this red flag again.
+
+--- V0 run 3, attempt 0 (final)
+  decision escalate, risk medium, typology fan_in   -> RIGHT
+  flag fact   model  explained  evidence
+  RF2  True   True   None       T0002, T0003, T0004, T0005, T0006
+  RF3  False  False  None       
+  RF4  False  False  None       
+  RF7  False  False  None       
+  RF8  True   False  None         <- differs
+  key transactions cited: 5/6; cited that are not key: 0
+  reason: Multiple counterparties with no established relationships and large transactions, without an explanation in the customer's profile.
+  rules broken: none
+  check problems: RF2: "explained" must be true or false when the red flag is present. | RF8: "present" does not match the case data; check this red flag again.
+
+--- V0 run 4, attempt 0 (final)
+  decision escalate, risk high, typology fan_in   -> RIGHT
+  flag fact   model  explained  evidence
+  RF2  True   True   None       T0002, T0003, T0004
+  RF3  False  False  None       
+  RF4  False  False  None       
+  RF7  False  False  None       
+  RF8  True   False  None         <- differs
+  key transactions cited: 3/6; cited that are not key: 0
+  reason: Multiple incoming transactions from distinct counterparties without a clear business rationale.
+  rules broken: none
+  check problems: RF2: "explained" must be true or false when the red flag is present. | RF8: "present" does not match the case data; check this red flag again.
+
+--- V0 run 5, attempt 0 (final)
+  decision escalate, risk high, typology fan_in   -> RIGHT
+  flag fact   model  explained  evidence
+  RF2  True   True   False      022:80027F7A0, 023:800176CF0, 023:8000FFF70, 022:800062E20
+  RF3  False  False  None       
+  RF4  False  False  None       
+  RF7  False  False  None       
+  RF8  True   False  None         <- differs
+  key transactions cited: 0/6; cited that are not key: 4
+  reason: Multiple distinct senders and receivers without an established business relationship.
+  rules broken: none
+  check problems: Cited transaction IDs that do not exist in this case: 022:800062E20, 022:80027F7A0, 023:8000FFF70, 023:800176CF0. Evidence must use the tx_id column (T0001, T0002, ...), not account numbers. | RF8: "present" does not match the case data; check this red flag again.
+
+--- V1 run 1, attempt 0 (final)
+  decision escalate, risk high, typology fan_in   -> RIGHT
+  flag fact   model  explained  evidence
+  RF2  True   True   False      T0001, T0002, T0003, T0004, T0005, T0006
+  RF3  False  False  None       
+  RF4  False  False  None       
+  RF7  False  False  None       
+  RF8  True   True   False      T0001, T0002, T0003, T0004, T0005, T0006
+  key transactions cited: 6/6; cited that are not key: 0
+  reason: Multiple one-time counterparties and no outflows indicate suspicious activity.
+  rules broken: none
+
+--- V1 run 2, attempt 0 (sent back)
+  decision escalate, risk high, typology fan_in   -> RIGHT
+  flag fact   model  explained  evidence
+  RF2  True   True   None       T0001, T0002, T0003, T0004, T0005, T0006
+  RF3  False  False  None       
+  RF4  False  False  None       
+  RF7  False  False  None       
+  RF8  True   True   None       T0001, T0002, T0003, T0004, T0005, T0006
+  key transactions cited: 6/6; cited that are not key: 0
+  reason: The case shows many distinct counterparties and one-time transactions, which are not explained by the customer's profile.
+  rules broken: none
+  check problems: RF2: "explained" must be true or false when the red flag is present. | RF8: "explained" must be true or false when the red flag is present.
+
+--- V1 run 2, attempt 1 (final)
+  decision escalate, risk high, typology fan_in   -> RIGHT
+  flag fact   model  explained  evidence
+  RF2  True   True   False      T0001, T0002, T0003, T0004, T0005, T0006
+  RF3  False  False  None       
+  RF4  False  False  None       
+  RF7  False  False  None       
+  RF8  True   True   False      T0001, T0002, T0003, T0004, T0005, T0006
+  key transactions cited: 6/6; cited that are not key: 0
+  reason: The case shows many distinct counterparties and one-time transactions, which are not explained by the customer's profile.
+  rules broken: none
+
+--- V1 run 3, attempt 0 (final)
+  decision escalate, risk high, typology fan_in   -> RIGHT
+  flag fact   model  explained  evidence
+  RF2  True   True   False      T0001, T0002, T0003, T0004, T0005, T0006
+  RF3  False  False  None       
+  RF4  False  False  None       
+  RF7  False  False  None       
+  RF8  True   True   False      T0001, T0002, T0003, T0004, T0005, T0006
+  key transactions cited: 6/6; cited that are not key: 0
+  reason: Multiple distinct senders and one-time counterparties are present without a clear explanation.
+  rules broken: none
+
+--- V1 run 4, attempt 0 (sent back)
+  decision escalate, risk high, typology fan_in   -> RIGHT
+  flag fact   model  explained  evidence
+  RF2  True   True   False      T0001, T0002, T0003, T0004, T0005, T0006
+  RF3  False  False  None       
+  RF4  False  False  None       
+  RF7  False  False  None       
+  RF8  True   True   False      011:8001BF230, 022:80027F7A0, 023:800176CF0, 023:8000FFF70, 
+  key transactions cited: 6/6; cited that are not key: 5
+  reason: Multiple senders and one-time counterparties, no established business relationships, and high inflow without corresponding outflow.
+  rules broken: none
+  check problems: Cited transaction IDs that do not exist in this case: 011:8001BF230, 022:800062E20, 022:80027F7A0, 023:8000FFF70, 023:800176CF0. Evidence must use the tx_id column (T0001, T0002, ...), not account numbers.
+
+--- V1 run 4, attempt 1 (final)
+  decision escalate, risk high, typology fan_in   -> RIGHT
+  flag fact   model  explained  evidence
+  RF2  True   True   False      T0001, T0002, T0003, T0004, T0005, T0006
+  RF3  False  False  None       
+  RF4  False  False  None       
+  RF7  False  False  None       
+  RF8  True   True   False      T0001, T0002, T0003, T0004, T0005, T0006
+  key transactions cited: 6/6; cited that are not key: 0
+  reason: Multiple senders and one-time counterparties, no established business relationships, and high inflow without corresponding outflow.
+  rules broken: none
+
+--- V1 run 5, attempt 0 (final)
+  decision escalate, risk high, typology fan_in   -> RIGHT
+  flag fact   model  explained  evidence
+  RF2  True   True   False      T0001, T0002, T0003, T0004, T0005, T0006
+  RF3  False  False  None       
+  RF4  False  False  None       
+  RF7  False  False  None       
+  RF8  True   True   False      T0001, T0002, T0003, T0004, T0005, T0006
+  key transactions cited: 6/6; cited that are not key: 0
+  reason: The case involves many counterparties with no outflows, which is suspicious.
+  rules broken: none
+
