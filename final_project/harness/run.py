@@ -18,6 +18,7 @@ import prompt
 import store
 import verify
 import examples
+import rag
 
 
 def call(fn, *args):
@@ -35,6 +36,8 @@ def build_messages(case, version, method, dev_cases):
     """The messages for one case: the plain p4 prompt (baseline) or with worked examples (ICL)."""
     if method == "icl":
         return examples.messages_with_examples(case, version, examples.ICL_EXAMPLES, dev_cases)
+    elif method == "rag":
+        return examples.messages_with_examples(case, version, rag.examples_for(case, dev_cases), dev_cases, max_evidence=5) 
     else:
         return prompt.messages(case, version)
     
@@ -66,8 +69,8 @@ def main():
     ap.add_argument("--runs", type=int, default=config.N_RUNS)
     ap.add_argument("--limit", type=int, help="only the first N cases (for a quick test)")
     ap.add_argument("--ids", help="only these cases, e.g. D005,D018")
-    ap.add_argument("--method", default="base", choices=["base", "icl"],
-                    help="base = p4 prompt only (the baseline); icl = with the 2 fixed examples")
+    ap.add_argument("--method", default="base", choices=["base", "icl", "rag"],
+                    help="base = p4 prompt only (the baseline); icl = with the 2 fixed examples; rag = with the 2 most similar dev cases")
     args = ap.parse_args()
 
     cases = json.load(open(args.cases))

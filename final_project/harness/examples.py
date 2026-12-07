@@ -16,7 +16,7 @@ ICL_EXAMPLES = [
 DEV_FILES = ["cases_dev.json", "cases_dev2.json"]
 
 
-def build_answer(case, reason):
+def build_answer(case, reason, max_evidence=None):
     """The correct answer for one labelled case, built from its hidden facts:
     redflag_facts (present, evidence) and truth (label, typology).
 
@@ -31,7 +31,7 @@ def build_answer(case, reason):
         red_flag = {
             "id": rid,
             "present": fact["present"],
-            "evidence": fact["evidence"],
+            "evidence": fact["evidence"][:max_evidence],
             "explained": None if not fact["present"] else (False if laundering else True)
         }
         red_flags.append(red_flag)
@@ -55,7 +55,7 @@ def load_dev_cases():
     return cases
 
 
-def messages_with_examples(case, version, example_ids_and_reasons, dev_cases):
+def messages_with_examples(case, version, example_ids_and_reasons, dev_cases, max_evidence=None):
     """The messages for `case`, with worked examples between the system message and the case.
 
     example_ids_and_reasons: a list like ICL_EXAMPLES, i.e. [(case_id, reason), ...]
@@ -65,6 +65,6 @@ def messages_with_examples(case, version, example_ids_and_reasons, dev_cases):
     for ex_id, reason in example_ids_and_reasons:
         ex = dev_cases[ex_id]
         msgs.append({"role": "user", "content": prompt.user_message(ex, version)})
-        msgs.append({"role": "assistant", "content": json.dumps(build_answer(ex, reason))})   # the example's correct answer
+        msgs.append({"role": "assistant", "content": json.dumps(build_answer(ex, reason, max_evidence))})   # the example's correct answer
     msgs.append({"role": "user", "content": prompt.user_message(case, version)}) 
     return msgs
