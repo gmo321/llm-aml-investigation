@@ -290,17 +290,13 @@ Every case file needs the RF8 facts. The files in this repo already have them; f
 
 FinGPT has no LoRA for Qwen 2.5 (its only Qwen LoRA is on the first-generation Qwen-7B), so we did not include it.
 
-**Loading the fine-tuned LoRA into Ollama.** Train the LoRA on `Qwen/Qwen2.5-7B-Instruct`, preferably without
-4-bit quantization (plain LoRA rather than QLoRA). Ollama cannot read a Qwen LoRA in Safetensors format
-directly, so convert it to GGUF with llama.cpp, then create the model:
-
-```bash
-python llama.cpp/convert_lora_to_gguf.py <lora folder> --outfile aml-lora.gguf
-printf 'FROM qwen2.5:7b\nADAPTER ./aml-lora.gguf\nPARAMETER num_ctx 16384\n' > Modelfile
-ollama create qwen2.5-7b-aml -f Modelfile
-```
-
-The base in `FROM` must be the same model the LoRA was trained on (Qwen 2.5 7B Instruct).
+**Fine-tuning deliverables.** The AML model was trained with 4-bit QLoRA on 240 AI-authored
+synthetic cases. `harness/finetune.py export` merges the adapter into the original BF16 base,
+converts and quantizes it to GGUF, and imports `qwen2.5-7b-aml` into Ollama with a 16k context.
+The generated AML Modelfile explicitly includes `PARAMETER num_ctx 16384`, matching the
+context setting of the `qwen2.5-7b-16k` variant above.
+See [FINETUNING.md](FINETUNING.md) for the recorded settings, reproduction commands and final
+test2 results. Final evaluation used one run per case for both V0 and V1.
 
 Settings are in `harness/config.py`: 5 runs, 2 retries, temperature 0.7 where the model accepts it.
 Every answer is saved to `harness/results/<model>_<prompt><harness>.db` (for example `qwen2.5-7b_p4h2.db`) at

@@ -1,4 +1,5 @@
 """Settings shared by every file. Change model ids here, not in the code."""
+import os
 
 N_RUNS = 5              # runs per case and version
 MAX_RETRIES = 2         # V1 only: an answer that fails the checks is sent back at most twice
@@ -7,7 +8,8 @@ MAX_NEW_TOKENS = 1200
 PROMPT_VERSION = "p4"   # December 3: RF1, RF5, RF6 dropped; RF8 (one-off counterparties) added
 HARNESS_VERSION = "h2"  # frozen on December 3 (h2: V1 also checks P1, P2, P4)
 
-RESULTS_DIR = "results"  # one SQLite file per model and version: results/<model>_<prompt><harness>.db
+# Optional local result directory; preserve the team's default location.
+RESULTS_DIR = os.environ.get("CMPT983_RESULTS_DIR", "results")
 
 # backend: "openai" = the OpenAI API, or Ollama on this computer through base_url (no key needed).
 #          The OpenAI key is read from the OPENAI_API_KEY environment variable, never written here.
@@ -19,7 +21,7 @@ MODELS = {
     # Use this for all new runs: Ollama's default context can be 4,096, which cuts long prompts without an error.
     "qwen2.5-7b-16k": {"backend": "openai", "model_id": "qwen2.5-7b-16k", "base_url": "http://localhost:11434/v1"},
     # The same model with our AML LoRA, loaded into Ollama as qwen2.5-7b-aml (see the README)
-    "qwen2.5-7b-aml": {"backend": "openai", "model_id": "qwen2.5-7b-aml", "base_url": "http://localhost:11434/v1"},
+    "qwen2.5-7b-aml": {"backend": "openai", "model_id": "qwen2.5-7b-aml", "base_url": "http://localhost:11434/v1", "max_tokens": 4096},
     # Qwen 2.5 14B through Ollama (4-bit):  ollama pull qwen2.5:14b
     "qwen2.5-14b":    {"backend": "openai", "model_id": "qwen2.5:14b", "base_url": "http://localhost:11434/v1"},
     # reasoning model: spends tokens on hidden reasoning before the answer, so it needs a higher limit

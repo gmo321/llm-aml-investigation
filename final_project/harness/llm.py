@@ -37,10 +37,13 @@ class OpenAIModel:
         self.model_id = spec["model_id"]
         self.use_temperature = True
         self.max_tokens = spec.get("max_tokens", config.MAX_NEW_TOKENS)
+        # Ollama's /v1 endpoint supports max_tokens; max_completion_tokens can
+        # be silently ignored. Keep the latter for the OpenAI reasoning models.
+        self.token_limit_field = "max_tokens" if spec.get("base_url") else "max_completion_tokens"
         self.reasoning_effort = spec.get("reasoning_effort")     # for reasoning models, e.g. "low"
 
     def chat(self, messages):
-        kw = {"model": self.model_id, "messages": messages, "max_completion_tokens": self.max_tokens}
+        kw = {"model": self.model_id, "messages": messages, self.token_limit_field: self.max_tokens}
         if self.use_temperature:
             kw["temperature"] = config.TEMPERATURE
         if self.reasoning_effort:

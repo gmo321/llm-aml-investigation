@@ -2,18 +2,32 @@
 .env
 *.key
 # IBM raw data (large; not part of this repo)
+/AML Dataset/
 HI-*.csv
 HI-*.txt
 LI-*
 *.csv.zip
 # run databases (raw model outputs); share separately if needed
 *.db
+*.db-wal
+*.db-shm
+*.db-journal
 results/*.db
 # Python
 __pycache__/
 *.pyc
 .venv/
 venv/
+.idea/
 .ipynb_checkpoints/
 .DS_Store
 *.log
+# Local model weights and training/export caches
+*.gguf
+*.safetensors
+*.pt
+*.pth
+pytorch_model*.bin
+hf_cache/
+hf_home/
+hf_xet/

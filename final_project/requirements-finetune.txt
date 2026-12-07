@@ -1,0 +1,7 @@
+# Install into the existing venv; torch with CUDA is already installed.
+transformers>=4.51,<6
+peft>=0.15,<1
+accelerate>=1.6,<2
+bitsandbytes>=0.46,<2
+safetensors>=0.5
+huggingface_hub>=0.30,<2

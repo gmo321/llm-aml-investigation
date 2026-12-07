@@ -1,0 +1,96 @@
+{
+  "model": "qwen2.5-7b-aml",
+  "training": {
+    "parameters": {
+      "base_model": "Qwen/Qwen2.5-7B-Instruct",
+      "base_revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+      "data_sha256": "458130a42dd9e2fac1527610ac0ebd10d5d6eba6c677dcf78d21502189c20a3a",
+      "seed": 983,
+      "epochs": 2,
+      "rank": 8,
+      "alpha": 16,
+      "dropout": 0.05,
+      "target_modules": [
+        "q_proj",
+        "k_proj",
+        "v_proj",
+        "o_proj"
+      ],
+      "quantization": "4bit",
+      "micro_batch_size": 1,
+      "attention_backend": "cudnn (math fallback disabled)",
+      "frozen_vocabulary_dtype": "bfloat16",
+      "mlp_chunk_tokens": 1024,
+      "gradient_accumulation": 8,
+      "learning_rate": 0.0001,
+      "max_length": 9728,
+      "smoke": false,
+      "loss": "Mean assistant-token cross entropy per case, averaged across each accumulated batch.",
+      "eval_policy": "No final-test data loaded; fixed epochs; evaluate the exported model on development cases through Ollama.",
+      "script_sha256": "4337760adf82acc45fd76c29e4ce9f9a90290956f07e687114af8fb04e348eb2"
+    },
+    "packages": {
+      "torch": "2.11.0+cu128",
+      "transformers": "5.24.1",
+      "peft": "0.22.0",
+      "accelerate": "1.16.0",
+      "bitsandbytes": "0.50.2",
+      "huggingface_hub": "1.33.0"
+    },
+    "gpu": "NVIDIA GeForce RTX 4060 Ti",
+    "status": "completed",
+    "training_cases": 240,
+    "optimizer_steps": 60,
+    "peak_GPU_GiB": 10.351932048797607
+  },
+  "final_training_log": {
+    "step": 60,
+    "total_steps": 60,
+    "epoch": 2,
+    "mean_loss": 0.1677866354584694,
+    "learning_rate": 0.0,
+    "peak_GPU_GiB": 10.351932048797607,
+    "elapsed_seconds": 2553.4
+  },
+  "export": {
+    "model": "qwen2.5-7b-aml",
+    "quantization": "Q4_K_M",
+    "gguf_sha256": "5a3d647eb3f86f9bc1bf1c17a5260fa332708794c09cc4f2f3ac592812f85a73",
+    "baseline_modelfile_sha256": "212e31c868f343ad6549e6bc7dfc5f9c107888af697f56676f90fb723cf5eebc",
+    "strategy": "Merge LoRA into original BF16 base, convert, quantize, import into Ollama with baseline template."
+  },
+  "export_environment_observed_after_evaluation": {
+    "torch": "2.11.0+cu128",
+    "transformers": "4.57.6",
+    "peft": "0.22.0",
+    "accelerate": "1.16.0",
+    "bitsandbytes": "0.50.2",
+    "huggingface_hub": "0.36.2"
+  },
+  "evaluation": {
+    "context_length": 16384,
+    "max_output_tokens": 4096,
+    "token_limit_parameter": "max_tokens",
+    "temperature": 0.7,
+    "prompt_version": "p4",
+    "harness_version": "h2",
+    "split": "cases_test2.json",
+    "runs_per_case": 1,
+    "v1_max_retries": 2,
+    "local_results_directory": "results/ctx16k_out4096",
+    "runtime_context_was_set_in_ollama_not_config_py": true
+  },
+  "files_sha256": {
+    "training_data/train.jsonl": "458130a42dd9e2fac1527610ac0ebd10d5d6eba6c677dcf78d21502189c20a3a",
+    "training_data/cases_train.json": "b44be86d966de883396fc15f01b7f2a4ba832b5a8be761732657dca15a7a7691",
+    "training_data/manifest.json": "396f3ba7f447165c47902402b386ad2e865dd346d159e7d5bcf3ad783ebbc414",
+    "harness/cases_test2.json": "32c4134f3482a2ba64e8bcba61f0144758eb5fe46ed8e55985ddf24fa558a32d",
+    "harness/prompt.py": "33c583068c9727ddd68e3fcf0eacb697b017e416553eae825affd9f5f0afc8c0",
+    "harness/verify.py": "d57c39faa5819fc41770545d1eb4c10812223adafd4ddc92475be6dfc2b005cd"
+  },
+  "notes": [
+    "The training script hash in the original training record predates the CPU-only export fix and explicit export context setting.",
+    "The original export hash is retained; evaluated context 16384 was applied locally after the original export.",
+    "No model weights, adapter weights, raw response databases or machine-specific model paths are included in this submission."
+  ]
+}
