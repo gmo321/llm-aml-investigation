@@ -19,7 +19,7 @@ MODELS = {
     "qwen2.5-7b":     {"backend": "openai", "model_id": "qwen2.5:7b", "base_url": "http://localhost:11434/v1"},
     # The same model with an explicit 16,384-token context (create qwen2.5-7b-16k first; see the README).
     # Use this for all new runs: Ollama's default context can be 4,096, which cuts long prompts without an error.
-    "qwen2.5-7b-16k": {"backend": "openai", "model_id": "qwen2.5-7b-16k", "base_url": "http://localhost:11434/v1"},
+    "qwen2.5-7b-16k": {"backend": "openai", "model_id": "qwen2.5-7b-16k", "base_url": "http://localhost:11434/v1", "max_tokens": 4096},
     # The same model with our AML LoRA, loaded into Ollama as qwen2.5-7b-aml (see the README)
     "qwen2.5-7b-aml": {"backend": "openai", "model_id": "qwen2.5-7b-aml", "base_url": "http://localhost:11434/v1", "max_tokens": 4096},
     # Qwen 2.5 14B through Ollama (4-bit):  ollama pull qwen2.5:14b

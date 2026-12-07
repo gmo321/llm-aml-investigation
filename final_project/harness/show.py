@@ -18,7 +18,8 @@ def main():
     ap.add_argument("--id", required=True)
     ap.add_argument("--cases", default="cases_dev.json")
     ap.add_argument("--raw", action="store_true")
-    ap.add_argument("--method", default="base", choices=["base", "icl"])
+    ap.add_argument("--method", default="base", choices=["base", "icl", "rag"],
+                    help="base = p4 prompt only (the baseline); icl = with the 2 fixed examples; rag = with the 2 most similar dev cases")
     a = ap.parse_args()
 
     case = next(c for c in json.load(open(a.cases)) if c["case_id"] == a.id)
